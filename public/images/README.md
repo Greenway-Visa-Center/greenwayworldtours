@@ -34,10 +34,10 @@ great large. Think "the view from a window seat".
 | File | Subject |
 |---|---|
 | `hero/1.jpg` | Sigiriya Lion Rock from the air (drone) |
-| `hero/2.jpg` | South coast from above: beach, palms, turquoise water |
+| `hero/2.jpg` | South coast: waves and palm trees |
 | `hero/3.jpg` | Tea estates in mist, hill country (high viewpoint) |
-| `hero/4.jpg` | Blue train crossing the Nine Arch Bridge, Ella |
-| `hero/5.jpg` | Stilt fishermen at sunset, south coast |
+| `hero/4.jpg` | Kandy Lake at sunset |
+| `hero/5.jpg` | Gregory Lake, Nuwara Eliya |
 
 ## 2. Tours — `tours/<tour>/1.jpg` … `5.jpg` (25 photos)
 

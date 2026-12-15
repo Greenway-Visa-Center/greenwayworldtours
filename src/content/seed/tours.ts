@@ -60,7 +60,7 @@ export const seedTours: Tour[] = [
     className: "Culture & Adventure",
     from: { code: "CMB", name: "Colombo" },
     to: { code: "YALA", name: "Yala · South Coast" },
-    via: "SIG·KDY·ELLA",
+    via: "Sigiriya · Kandy · Ella",
     regions: ["Cultural Triangle", "Hill Country", "South Coast"],
     popularity: 1,
     summary: "Experience the beauty, culture, wildlife and beaches of Sri Lanka on an unforgettable journey.",
@@ -83,7 +83,7 @@ export const seedTours: Tour[] = [
     itinerary: [
       {
         days: [1, 1],
-        code: "BIA → NEG",
+        code: "Airport → Negombo",
         title: "Airport pick-up · Negombo",
         summary: "Your driver-guide meets you at Bandaranaike International. Unwind by the lagoon in Negombo after your flight.",
         details: [
@@ -96,7 +96,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [2, 2],
-        code: "NEG → SIG",
+        code: "Negombo → Sigiriya",
         title: "Elephant Foundation · Village Tour · Sigiriya",
         summary: "Meet rescued elephants, share a meal in a farming village, then climb Sigiriya Rock Fortress for golden-hour views.",
         details: [
@@ -109,7 +109,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [3, 3],
-        code: "SIG → KDY",
+        code: "Sigiriya → Kandy",
         title: "Dambulla · Spice Garden · Kandy",
         summary: "Explore Dambulla's painted cave temples, learn the island's spice story, and arrive in Kandy for the Temple of the Tooth.",
         details: [
@@ -122,7 +122,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [4, 4],
-        code: "KDY → NUW",
+        code: "Kandy → Nuwara Eliya",
         title: "Royal Botanical Garden · Hill Country",
         summary: "Wander Peradeniya's gardens, then climb into tea country and the cool, misty hills of Nuwara Eliya.",
         details: [
@@ -134,14 +134,14 @@ export const seedTours: Tour[] = [
       },
       {
         days: [5, 5],
-        code: "NUW → ELLA",
+        code: "Nuwara Eliya → Ella",
         title: "Train Journey · Ella · Nine Arch Bridge",
         summary: "Ride one of the world's most scenic railways to Ella and watch the blue train cross the Nine Arch Bridge.",
         details: ["Train journey from Nanu Oya to Ella", "Explore Ella village", "Visit Nine Arch Bridge", "Visit Ravana Falls"],
       },
       {
         days: [6, 6],
-        code: "ELLA → YALA",
+        code: "Ella → Yala",
         title: "Yala Safari · South Coast",
         summary: "Track leopards and elephants on a jeep safari in Yala, then drive to the palm-fringed south coast at Mirissa.",
         details: [
@@ -154,7 +154,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [7, 7],
-        code: "GALLE → CMB",
+        code: "Galle → Colombo",
         title: "Colombo City Tour · Departure",
         summary: "Walk the ramparts of Galle Fort, take a Colombo city tour, then transfer to the airport for your flight home.",
         details: [
@@ -206,7 +206,7 @@ export const seedTours: Tour[] = [
       shot("classic-cultural", 1, "Sigiriya Lion Rock at sunrise", "#E8B97A", "#3E6B4F"),
       shot("classic-cultural", 2, "Dambulla Cave Temple", "#8DB39A", "#1F4537"),
       shot("classic-cultural", 3, "Temple of the Tooth, Kandy", "#E2A55E", "#5A3E2B"),
-      shot("classic-cultural", 4, "Nine Arch Bridge with the blue train, Ella", "#C29B5E", "#24402F"),
+      shot("classic-cultural", 4, "Nine Arch Bridge, Ella", "#C29B5E", "#24402F"),
       shot("classic-cultural", 5, "Leopard in Yala", "#E39A62", "#1F6F78"),
     ],
     priceFrom: null,
@@ -224,7 +224,7 @@ export const seedTours: Tour[] = [
     className: "Romantic Escape",
     from: { code: "KDY", name: "Kandy" },
     to: { code: "GALLE", name: "Galle Fort" },
-    via: "NUW·BENT",
+    via: "Nuwara Eliya · Bentota",
     regions: ["Hill Country", "South Coast"],
     popularity: 2,
     summary: "Scenic hill country, cultural experiences, peaceful beaches and unforgettable moments.",
@@ -247,7 +247,7 @@ export const seedTours: Tour[] = [
     itinerary: [
       {
         days: [1, 1],
-        code: "BIA → KDY",
+        code: "Airport → Kandy",
         title: "Airport pick-up · Kandy",
         summary: "Arrive at Colombo International Airport and drive up to Kandy, meeting elephants at the Millennium Elephant Centre on the way, then an evening walk through the city.",
         details: [
@@ -260,7 +260,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [2, 2],
-        code: "KDY",
+        code: "Kandy",
         title: "Kandy culture & gardens",
         summary: "Visit the Temple of the Tooth Relic and the Nelligala World Buddhist Center, wander the Royal Botanical Garden and end the day with a traditional dance show.",
         details: [
@@ -273,7 +273,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [3, 4],
-        code: "KDY → NUW",
+        code: "Kandy → Nuwara Eliya",
         title: "Hill country & tea plantations",
         summary: "Climb into the hills past Seetha Amman Temple and roadside waterfalls, then explore Nuwara Eliya — Gregory Lake, flower gardens and a working tea factory.",
         details: [
@@ -287,7 +287,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [5, 6],
-        code: "NUW → GALLE",
+        code: "Nuwara Eliya → Galle",
         title: "South coast beach relaxation",
         summary: "Two easy days on the south coast: a Madu River boat safari, a turtle hatchery, fish foot therapy, optional water sports and a walk through Galle Fort.",
         details: [
@@ -301,7 +301,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [7, 7],
-        code: "GALLE → CMB",
+        code: "Galle → Colombo",
         title: "Colombo · Departure",
         summary: "A Colombo city and shopping tour, including Port City and the capital's landmarks, before your airport drop-off.",
         details: ["Colombo city and shopping tour", "Visit Colombo Port City", "Visit Colombo landmarks", "Airport drop-off"],
@@ -356,7 +356,7 @@ export const seedTours: Tour[] = [
     className: "Spiritual & Cultural",
     from: { code: "CHW", name: "Munneswaram" },
     to: { code: "KLN", name: "Kelaniya" },
-    via: "TRN·SIG·NUW",
+    via: "Trincomalee · Sigiriya · Nuwara Eliya",
     regions: ["Cultural Triangle", "East Coast", "Hill Country"],
     popularity: 4,
     summary: "Follow the legendary Ramayana trail through sacred temples, ancient sites, mountains and waterfalls.",
@@ -380,7 +380,7 @@ export const seedTours: Tour[] = [
     itinerary: [
       {
         days: [1, 1],
-        code: "BIA → CHW",
+        code: "Airport → Chilaw",
         title: "Negombo · Munneswaram · Manavari",
         summary: "Arrive at Bandaranaike International and travel north to Chilaw for Munneswaram Hindu Temple and Manavari Temple, with time to rest.",
         details: [
@@ -393,21 +393,21 @@ export const seedTours: Tour[] = [
       },
       {
         days: [2, 2],
-        code: "CHW → TRN",
+        code: "Chilaw → Trincomalee",
         title: "Trincomalee",
         summary: "Cross to the east coast for Koneswaram Temple on its clifftop, the views from Lover's Leap and the Kanniya hot water springs.",
         details: ["Visit Koneswaram Temple", "Explore Lover's Leap", "Visit Kanniya hot water springs"],
       },
       {
         days: [3, 3],
-        code: "TRN → KDY",
+        code: "Trincomalee → Kandy",
         title: "Sigiriya · Dambulla · Kandy",
         summary: "Climb Sigiriya Rock Fortress, then visit the Dambulla Cave Temple and Muththumari Amman Temple on the road to Kandy.",
         details: ["Explore Sigiriya Rock Fortress", "Visit Dambulla Cave Temple", "Visit Muththumari Amman Temple"],
       },
       {
         days: [4, 4],
-        code: "KDY → NUW",
+        code: "Kandy → Nuwara Eliya",
         title: "Kandy · Nuwara Eliya",
         summary: "See the Temple of the Tooth Relic, then head into tea country past Ramboda Falls and the Sri Bhakta Hanuman Temple.",
         details: [
@@ -420,21 +420,21 @@ export const seedTours: Tour[] = [
       },
       {
         days: [5, 5],
-        code: "NUW → ELLA",
+        code: "Nuwara Eliya → Ella",
         title: "Ella · Seetha Amman · Ravana",
         summary: "Visit Seetha Amman Kovil and Hakgala Botanical Garden, then Ravana Falls near Ella, with leisure time later in the day.",
         details: ["Visit Ravana Falls", "Visit Seetha Amman Kovil", "Visit Hakgala Botanical Garden", "Leisure time"],
       },
       {
         days: [6, 6],
-        code: "ELLA → KTG",
+        code: "Ella → Kataragama",
         title: "Yala · Ravana Cave",
         summary: "Explore Ravana Cave, Divurumpola Temple and the sacred city of Kataragama.",
         details: ["Explore Ravana Cave", "Visit Divurumpola Temple", "Visit Kataragama Temple"],
       },
       {
         days: [7, 7],
-        code: "KTG → CMB",
+        code: "Kataragama → Colombo",
         title: "South coast · Colombo",
         summary: "Climb Rumassala — the Sanjeevani mountain — with an optional stop at Galle Fort, then visit Panchamuga Anjaneyar Temple and Kelaniya Temple.",
         details: [
@@ -446,7 +446,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [8, 8],
-        code: "CMB",
+        code: "Colombo",
         title: "Colombo · Departure",
         summary: "A Colombo sightseeing tour before your transfer to the airport.",
         details: ["Colombo sightseeing tour", "Transfer to airport", "Departure"],
@@ -508,7 +508,7 @@ export const seedTours: Tour[] = [
     className: "Nature & Wildlife",
     from: { code: "PNW", name: "Pinnawala" },
     to: { code: "SNJ", name: "Sinharaja Forest" },
-    via: "TRN·ELLA·UDW",
+    via: "Trincomalee · Ella · Udawalawe",
     regions: ["Cultural Triangle", "East Coast", "Hill Country", "Wildlife Parks", "South Coast"],
     popularity: 3,
     summary: "Mountains, forests, national parks, waterfalls and islands — a complete wildlife adventure.",
@@ -532,7 +532,7 @@ export const seedTours: Tour[] = [
     itinerary: [
       {
         days: [1, 1],
-        code: "BIA → KDY",
+        code: "Airport → Kandy",
         title: "Arrival · Kandy",
         summary: "Transfer from the airport to Kandy via the Pinnawala Elephant Orphanage and a herbal and spice garden, with an optional visit to the Temple of the Tooth.",
         details: [
@@ -545,7 +545,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [2, 2],
-        code: "KDY",
+        code: "Kandy",
         title: "PEKOE Trail · Hanthana",
         summary: "Visit James Taylor's Loolkandura Estate, where Ceylon tea began, take in the viewpoints and the tea museum, with optional trekking on the PEKOE Trail.",
         details: [
@@ -557,14 +557,14 @@ export const seedTours: Tour[] = [
       },
       {
         days: [3, 3],
-        code: "KDY → SIG",
+        code: "Kandy → Sigiriya",
         title: "Riverston · Sigiriya",
         summary: "Drive through the misty Riverston range, climb Sigiriya Rock Fortress and stay with a jungle view.",
         details: ["Riverston scenery", "Visit Sigiriya Rock Fortress", "Jungle-view stay"],
       },
       {
         days: [4, 5],
-        code: "SIG → TRN",
+        code: "Sigiriya → Trincomalee",
         title: "Trincomalee · Pigeon Island",
         summary: "East coast days: Kanniya hot springs, Fort Frederick and Koneswaram Temple, a Pigeon Island excursion and a deep-sea fishing trip.",
         details: [
@@ -578,28 +578,28 @@ export const seedTours: Tour[] = [
       },
       {
         days: [6, 6],
-        code: "TRN → GAL",
+        code: "Trincomalee → Galle",
         title: "Gal Oya",
         summary: "Transfer to Gal Oya for a boat ride on Inginiyagala Lake and wildlife viewing from the water.",
         details: ["Transfer to Gal Oya", "Boat ride on Inginiyagala Lake", "Wildlife viewing"],
       },
       {
         days: [7, 8],
-        code: "GAL → ELLA",
+        code: "Galle → Ella",
         title: "Ella · Bambarakanda",
         summary: "See the Nine Arch Bridge, walk the railway line and trek to Bambarakanda, Sri Lanka's tallest waterfall.",
         details: ["Visit Nine Arch Bridge", "Railway trekking experience", "Trek to Bambarakanda Waterfall"],
       },
       {
         days: [9, 9],
-        code: "ELLA → UDW",
+        code: "Ella → Udawalawe",
         title: "Udawalawe",
         summary: "Visit the Elephant Transit Home, then an evening jeep safari in Udawalawe National Park.",
         details: ["Visit the Elephant Transit Home", "Evening safari at Udawalawe National Park"],
       },
       {
         days: [10, 11],
-        code: "UDW → SNJ",
+        code: "Udawalawe → Sinharaja",
         title: "Sinharaja Forest",
         summary: "A night walk at the forest edge, then a morning trek into the Sinharaja rainforest reserve for birds, butterflies and wildlife.",
         details: [
@@ -611,7 +611,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [12, 13],
-        code: "SNJ → NEG",
+        code: "Sinharaja → Negombo",
         title: "Beruwala · Negombo",
         summary: "Ease back to the coast with a Madu River boat ride, a turtle conservation centre and beach time, then the Muthurajawela wetlands and an optional Dutch Canal boat trip.",
         details: [
@@ -624,7 +624,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [14, 14],
-        code: "NEG → CMB",
+        code: "Negombo → Colombo",
         title: "Colombo · Departure",
         summary: "A Colombo sightseeing tour, then your transfer to the airport.",
         details: ["Colombo sightseeing tour", "Transfer to airport", "Departure"],
@@ -668,9 +668,9 @@ export const seedTours: Tour[] = [
       SHARED_FAQS[2],
     ],
     gallery: [
-      shot("nature", 1, "Elephants at Udawalawe", "#A9C79A", "#3F7A6B"),
+      shot("nature", 1, "Elephant calves with their herd", "#A9C79A", "#3F7A6B"),
       shot("nature", 2, "Pigeon Island reef, Trincomalee", "#7CC4C0", "#1F6F78"),
-      shot("nature", 3, "Gal Oya lake and boat safari", "#8DB39A", "#1F4537"),
+      shot("nature", 3, "Elephants by the lake, Gal Oya", "#8DB39A", "#1F4537"),
       shot("nature", 4, "Bambarakanda Falls", "#7FA08A", "#24402F"),
       shot("nature", 5, "Sinharaja rainforest", "#8DB39A", "#1F6F78"),
     ],
@@ -689,7 +689,7 @@ export const seedTours: Tour[] = [
     className: "Discovery Journey",
     from: { code: "JAF", name: "Jaffna" },
     to: { code: "CMB", name: "Colombo" },
-    via: "ANU·KDY·GALLE",
+    via: "Anuradhapura · Kandy · Galle",
     regions: ["North", "Cultural Triangle", "Hill Country", "Wildlife Parks", "South Coast"],
     popularity: 5,
     summary: "From historic Jaffna through ancient cities and hill country to the South Coast.",
@@ -714,14 +714,14 @@ export const seedTours: Tour[] = [
     itinerary: [
       {
         days: [1, 1],
-        code: "BIA → NEG",
+        code: "Airport → Negombo",
         title: "Arrival · Negombo",
         summary: "Arrive in Sri Lanka and settle into Negombo, with an optional Negombo city tour.",
         details: ["Arrival in Sri Lanka", "Transfer to Negombo", "Optional Negombo city tour"],
       },
       {
         days: [2, 3],
-        code: "NEG → JAF",
+        code: "Negombo → Jaffna",
         title: "Jaffna",
         summary: "Head north to Jaffna for Nallur Kandaswamy Kovil, Jaffna Fort, the Public Library, the market and Nagapooshani Amman Temple.",
         details: [
@@ -734,14 +734,14 @@ export const seedTours: Tour[] = [
       },
       {
         days: [4, 4],
-        code: "JAF → ANU",
+        code: "Jaffna → Anuradhapura",
         title: "Jaffna to Anuradhapura",
         summary: "Travel south to the ancient capital of Anuradhapura for the Sri Maha Bodhi, Ruwanweliseya and the sacred city.",
         details: ["Visit Sri Maha Bodhi", "Visit Ruwanweliseya", "Explore Anuradhapura ancient city"],
       },
       {
         days: [5, 6],
-        code: "ANU → SIG",
+        code: "Anuradhapura → Sigiriya",
         title: "Sigiriya",
         summary: "A cultural village day — bullock cart, canoe, tuk-tuk and a Sri Lankan cooking demonstration — plus Sigiriya Lion Rock and the Dambulla Cave Temple.",
         details: [
@@ -754,14 +754,14 @@ export const seedTours: Tour[] = [
       },
       {
         days: [7, 7],
-        code: "SIG → KDY",
+        code: "Sigiriya → Kandy",
         title: "Kandy",
         summary: "Visit the Temple of the Tooth Relic, explore Kandy city centre and watch a cultural dance show.",
         details: ["Visit the Temple of the Tooth Relic", "Explore Kandy city centre", "Attend a cultural dance show"],
       },
       {
         days: [8, 9],
-        code: "KDY → NUW",
+        code: "Kandy → Nuwara Eliya",
         title: "Nuwara Eliya",
         summary: "A gem museum, a tea factory with tasting, Hakgala Botanical Garden and Seetha Amman Temple in the cool hill country.",
         details: [
@@ -774,14 +774,14 @@ export const seedTours: Tour[] = [
       },
       {
         days: [10, 10],
-        code: "NUW → ELLA",
+        code: "Nuwara Eliya → Ella",
         title: "Ella",
         summary: "Take the train from Nanu Oya to Ella, see the Nine Arch Bridge and hike Little Adam's Peak.",
         details: ["Train journey from Nanu Oya to Ella", "Visit Nine Arch Bridge", "Hike Little Adam's Peak"],
       },
       {
         days: [11, 12],
-        code: "ELLA → GALLE",
+        code: "Ella → Galle",
         title: "South coast",
         summary: "A jeep safari in Yala, then Galle Fort, Coconut Tree Hill, Secret Beach and Parrot Rock, with whale watching and optional water sports.",
         details: [
@@ -795,7 +795,7 @@ export const seedTours: Tour[] = [
       },
       {
         days: [13, 14],
-        code: "GALLE → CMB",
+        code: "Galle → Colombo",
         title: "Colombo · Departure",
         summary: "A Colombo city tour and some shopping before your airport transfer.",
         details: ["Colombo city tour", "Shopping in Colombo", "Airport transfer", "Departure"],
@@ -841,8 +841,8 @@ export const seedTours: Tour[] = [
       shot("north-to-south", 1, "Nallur Kandaswamy Kovil, Jaffna", "#E7B77D", "#6E9A9A"),
       shot("north-to-south", 2, "Ruwanweliseya, Anuradhapura", "#F0C17A", "#9C5D33"),
       shot("north-to-south", 3, "Sigiriya Lion Rock", "#E8B97A", "#3E6B4F"),
-      shot("north-to-south", 4, "Ella train through tea country", "#8DB39A", "#1F4537"),
-      shot("north-to-south", 5, "Galle Fort ramparts at dusk", "#6FAEB3", "#17352D"),
+      shot("north-to-south", 4, "Nine Arch Bridge, Ella", "#8DB39A", "#1F4537"),
+      shot("north-to-south", 5, "Galle Fort clock tower and ramparts", "#6FAEB3", "#17352D"),
     ],
     priceFrom: null,
   },

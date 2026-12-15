@@ -154,7 +154,7 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
                           <span className="text-lime">{t.code}</span>
                           <span className="text-ivory/70">
                             {" "}
-                            · {t.from.code} → {t.to.code}
+                            · {t.from.name} → {t.to.name}
                           </span>
                         </span>
                         <span className="shrink-0 rounded-[5px] bg-lime px-2 py-1 text-[10px] max-[379px]:hidden font-bold tracking-[.14em] text-night">DEPARTING</span>
@@ -182,12 +182,12 @@ export function ToursExplorer({ tours, initialCategory = "All", initialRegion = 
                     <tr key={t.slug} className="font-mono text-sm transition-colors hover:bg-lime/8">
                       <td className="border-b border-ivory/7 px-2.5 py-[18px] text-lime">{t.code}</td>
                       <td className="border-b border-ivory/7 px-2.5 py-[18px]">
-                        <Link href={`/tours/${t.slug}`} data-route={`${t.from.code} → ${t.to.code}`} className="font-serif text-[22px] leading-[1.1] text-ivory hover:text-lime">
+                        <Link href={`/tours/${t.slug}`} data-route={`${t.from.name} → ${t.to.name}`} className="font-serif text-[22px] leading-[1.1] text-ivory hover:text-lime">
                           {t.title}
                         </Link>
                       </td>
                       <td className="border-b border-ivory/7 px-2.5 py-[18px]">
-                        {t.from.code} → {t.to.code}
+                        {t.from.name} → {t.to.name}
                       </td>
                       <td className="border-b border-ivory/7 px-2.5 py-[18px]">{tripLength(t.days, t.nights)}</td>
                       <td className="border-b border-ivory/7 px-2.5 py-[18px] text-xs text-ivory/80">{t.className}</td>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { placeText } from "@/lib/places";
 import type { ItineraryStep } from "@/content/types";
 import type { RouteMapGeometry } from "@/lib/geo/route-map";
 import { dayRange, pad2 } from "@/lib/site";
@@ -95,7 +96,7 @@ export function Itinerary({
                 }}
               >
                 <span className="font-mono text-[10px] font-medium leading-none tracking-[.2em] text-teal">
-                  DAY {dayRange(d.days)} · {d.code}
+                  DAY {dayRange(d.days)} · {placeText(d.code).toUpperCase()}
                 </span>
                 <h3 className="m-0 font-serif text-[26px] font-normal leading-[1.1]">{d.title}</h3>
                 <span className="text-[15px] leading-[1.6] text-muted">{d.summary}</span>

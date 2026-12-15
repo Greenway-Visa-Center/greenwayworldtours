@@ -329,8 +329,8 @@ export const TOUR_SECTIONS: { id: string; label: string; fields: FieldDef[] }[] 
         name: "from",
         label: "Journey pass: start",
         fields: [
-          { kind: "text", name: "code", label: "Code", max: 6, mono: true, placeholder: "CMB" },
-          { kind: "text", name: "name", label: "Place", max: 60 },
+          { kind: "text", name: "name", label: "Place", max: 60, hint: "Full name, shown on the journey pass, e.g. Kandy." },
+          { kind: "text", name: "code", label: "Short code (internal)", max: 6, mono: true, placeholder: "KDY", hint: "Not shown on the website." },
         ],
       },
       {
@@ -338,11 +338,11 @@ export const TOUR_SECTIONS: { id: string; label: string; fields: FieldDef[] }[] 
         name: "to",
         label: "Journey pass: finish",
         fields: [
-          { kind: "text", name: "code", label: "Code", max: 6, mono: true, placeholder: "CMB" },
-          { kind: "text", name: "name", label: "Place", max: 60 },
+          { kind: "text", name: "name", label: "Place", max: 60, hint: "Full name, shown on the journey pass, e.g. Kandy." },
+          { kind: "text", name: "code", label: "Short code (internal)", max: 6, mono: true, placeholder: "KDY", hint: "Not shown on the website." },
         ],
       },
-      { kind: "text", name: "via", label: "Via codes", max: 60, mono: true, placeholder: "SIG·KDY·ELLA" },
+      { kind: "text", name: "via", label: "Stops on the way", max: 60, placeholder: "Sigiriya · Kandy · Ella", hint: "Full place names separated by · (shown on the journey pass)." },
       {
         kind: "object",
         name: "facts",
@@ -373,7 +373,7 @@ export const TOUR_SECTIONS: { id: string; label: string; fields: FieldDef[] }[] 
         newItem: () => ({ days: [1, 1], code: "", title: "", summary: "", details: [] }),
         fields: [
           { kind: "range", name: "days", label: "Days", labels: ["First day", "Last day"] },
-          { kind: "text", name: "code", label: "Route code", max: 40, mono: true, placeholder: "SIG → KDY" },
+          { kind: "text", name: "code", label: "Route", max: 40, placeholder: "Sigiriya → Kandy", hint: "Full place names, e.g. Sigiriya → Kandy." },
           { kind: "text", name: "title", label: "Title", max: 100, wide: true },
           { kind: "textarea", name: "summary", label: "Summary", max: 800, rows: 3 },
           { kind: "strings", name: "details", label: "Activities", itemLabel: "Activity", max: 300 },

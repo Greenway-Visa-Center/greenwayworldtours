@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Local development database (PGlite)
 /.data/
+
+# Full-size original photos (resized copies live in public/images)
+/photo-originals/

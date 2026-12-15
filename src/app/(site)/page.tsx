@@ -27,10 +27,10 @@ import { FinalCta } from "@/components/home/FinalCta";
  */
 const heroShots: ImageRef[] = [
   { slot: "hero/1", label: "Sigiriya from the air", alt: "Sigiriya Lion Rock seen from the air", c1: "#E8B97A", c2: "#3E6B4F" },
-  { slot: "hero/2", label: "South coast from above", alt: "Aerial view of Sri Lanka's south coast", c1: "#E39A62", c2: "#1F6F78" },
+  { slot: "hero/2", label: "South coast", alt: "Waves and palm trees on Sri Lanka's south coast", c1: "#E39A62", c2: "#1F6F78" },
   { slot: "hero/3", label: "Tea estates in mist", alt: "Tea estates in the mist, hill country", c1: "#8DB39A", c2: "#1F4537" },
-  { slot: "hero/4", label: "Nine Arch Bridge", alt: "Blue train crossing the Nine Arch Bridge, Ella", c1: "#7FA08A", c2: "#24402F" },
-  { slot: "hero/5", label: "Stilt fishermen", alt: "Stilt fishermen at sunset on the south coast", c1: "#C29B5E", c2: "#24402F" },
+  { slot: "hero/4", label: "Kandy Lake at sunset", alt: "Sunset over Kandy Lake", c1: "#7FA08A", c2: "#24402F" },
+  { slot: "hero/5", label: "Gregory Lake", alt: "Gregory Lake and the hills of Nuwara Eliya", c1: "#C29B5E", c2: "#24402F" },
 ];
 
 export const metadata: Metadata = {

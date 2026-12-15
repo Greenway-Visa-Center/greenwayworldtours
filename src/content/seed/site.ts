@@ -41,9 +41,9 @@ export const seedDestinations: Destination[] = [
   { slug: "north", name: "North · Jaffna", scope: "sri-lanka", tag: "SRI LANKA", coord: "09°40′N 80°01′E", bestTime: "JAN–SEP", image: img("destinations/north", "Nallur Kovil", "#E0A15A", "#3A2E22") },
   { slug: "wildlife-parks", name: "Wildlife Parks", scope: "sri-lanka", tag: "SRI LANKA", coord: "06°22′N 81°31′E", bestTime: "FEB–JUL", image: img("destinations/wildlife-parks", "Leopard, Yala", "#A7894F", "#24402F") },
   { slug: "maldives", name: "Maldives", scope: "world", tag: "WORLD · MLE", coord: "04°10′N 73°30′E", bestTime: "NOV–APR", image: img("destinations/maldives", "Overwater villas", "#7CC4C0", "#1F6F78") },
-  { slug: "india", name: "India", scope: "world", tag: "WORLD · DEL", coord: "28°36′N 77°12′E", bestTime: "OCT–MAR", image: img("destinations/india", "Rajasthan forts", "#E2A55E", "#7A3B2A") },
+  { slug: "india", name: "India", scope: "world", tag: "WORLD · DEL", coord: "28°36′N 77°12′E", bestTime: "OCT–MAR", image: img("destinations/india", "Hawa Mahal, Jaipur", "#E2A55E", "#7A3B2A") },
   { slug: "dubai", name: "Dubai", scope: "world", tag: "WORLD · DXB", coord: "25°12′N 55°16′E", bestTime: "NOV–MAR", image: img("destinations/dubai", "Desert at dusk", "#F0B86E", "#5A3E2B") },
-  { slug: "thailand", name: "Thailand", scope: "world", tag: "WORLD · BKK", coord: "13°45′N 100°30′E", bestTime: "NOV–FEB", image: img("destinations/thailand", "Phi Phi longtails", "#6FB7A8", "#2A4F3D") },
+  { slug: "thailand", name: "Thailand", scope: "world", tag: "WORLD · BKK", coord: "13°45′N 100°30′E", bestTime: "NOV–FEB", image: img("destinations/thailand", "Bangkok at dusk", "#6FB7A8", "#2A4F3D") },
   { slug: "singapore", name: "Singapore", scope: "world", tag: "WORLD · SIN", coord: "01°21′N 103°49′E", bestTime: "FEB–APR", image: img("destinations/singapore", "Gardens by night", "#4F8F8F", "#0E2A2A") },
 ];
 
@@ -58,7 +58,7 @@ export const seedServices: Service[] = [
 
 export const seedExperiences: Experience[] = [
   { name: "Safaris", where: "YALA · UDAWALAWE", image: img("experiences/safaris", "Leopard in Yala", "#C29B5E", "#3D5A3A") },
-  { name: "Train rides", where: "KANDY → ELLA", image: img("experiences/train-rides", "Train on the Nine Arch Bridge", "#7FA08A", "#1F6F78") },
+  { name: "Train rides", where: "KANDY → ELLA", image: img("experiences/train-rides", "Nine Arch Bridge, Ella", "#7FA08A", "#1F6F78") },
   { name: "Cultural villages", where: "HABARANA", image: img("experiences/cultural-villages", "Village life", "#E2B67B", "#8A6A43") },
   { name: "Whale watching", where: "MIRISSA", image: img("experiences/whale-watching", "Blue whale fluke", "#6FAEB3", "#17352D") },
   { name: "Tea country", where: "NUWARA ELIYA", image: img("experiences/tea-country", "Tea estate in mist", "#B8D09A", "#4C7A55") },
@@ -73,14 +73,14 @@ export const seedTestimonials: Testimonial[] = [
 ];
 
 export const seedGallery: GalleryItem[] = [
-  { caption: "Sigiriya, Lion Rock", aspect: "4/5", image: img("gallery/1", "Sigiriya rock from the water gardens", "#E8C48C", "#93AE7E") },
+  { caption: "Sigiriya, Lion Rock", aspect: "4/5", image: img("gallery/1", "Sigiriya Lion Rock from the air", "#E8C48C", "#93AE7E") },
   { caption: "Nine Arch Bridge", aspect: "1/1", image: img("gallery/2", "Nine Arch Bridge", "#7FA08A", "#1F6F78") },
   { caption: "Stilt fishermen", aspect: "3/4", image: img("gallery/3", "Stilt fishermen", "#F0B86E", "#6E9A9A") },
   { caption: "Yala, at last!", aspect: "5/4", image: img("gallery/4", "Leopard in Yala", "#C29B5E", "#3D5A3A") },
   { caption: "Galle Fort walls", aspect: "1/1", image: img("gallery/5", "Galle Fort walls", "#D9A86A", "#1F6F78") },
   { caption: "Tea country mist", aspect: "4/5", image: img("gallery/6", "Tea country in mist", "#B8D09A", "#4C7A55") },
   { caption: "Ruwanweliseya", aspect: "5/4", image: img("gallery/7", "Ruwanweliseya stupa, Anuradhapura", "#E0A15A", "#7A3B2A") },
-  { caption: "South coast, from above", aspect: "3/4", image: img("gallery/8", "Aerial view of the south coast", "#6FAEB3", "#17352D") },
+  { caption: "South coast", aspect: "3/4", image: img("gallery/8", "Palm-fringed beach on the south coast", "#6FAEB3", "#17352D") },
 ];
 
 export const seedStats: Stat[] = [

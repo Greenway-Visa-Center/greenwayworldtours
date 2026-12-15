@@ -46,7 +46,7 @@ export interface Airport {
 export interface ItineraryStep {
   /** First and last day covered, e.g. [3, 4]. */
   days: [number, number];
-  /** Route code shown on the card, e.g. "SIG → KDY". */
+  /** Route shown on the itinerary card, e.g. "Sigiriya → Kandy". */
   code: string;
   title: string;
   /** One short paragraph describing the day(s). */
@@ -92,7 +92,7 @@ export interface Tour {
   className: string;
   from: Airport;
   to: Airport;
-  /** Short via codes, e.g. "SIG·KDY·ELLA". */
+  /** Stops on the way, full names separated by ·, e.g. "Sigiriya · Kandy · Ella" (old codes are expanded by src/lib/places.ts). */
   via: string;
   regions: Region[];
   /** Lower = more popular (used for "Popular" sort). */

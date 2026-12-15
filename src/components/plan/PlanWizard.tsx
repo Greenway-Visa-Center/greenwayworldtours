@@ -26,7 +26,7 @@ import { Turnstile } from "./Turnstile";
 const DEST_CARDS: { k: (typeof DESTINATIONS)[number]; code: string; label: string; c1: string; c2: string; slot: string }[] = [
   { k: "Sri Lanka", code: "CMB", label: "Sigiriya", c1: "#E8C48C", c2: "#93AE7E", slot: "plan/sri-lanka" },
   { k: "Maldives", code: "MLE", label: "Lagoon", c1: "#7CC4C0", c2: "#1F6F78", slot: "plan/maldives" },
-  { k: "India", code: "DEL", label: "Jaipur", c1: "#E2A55E", c2: "#7A3B2A", slot: "plan/india" },
+  { k: "India", code: "DEL", label: "Taj Mahal", c1: "#E2A55E", c2: "#7A3B2A", slot: "plan/india" },
   { k: "Other", code: "ANY", label: "World", c1: "#C9D8B4", c2: "#4C7A55", slot: "plan/other" },
 ];
 const STYLE_ICONS: Record<(typeof STYLES)[number], string> = {
