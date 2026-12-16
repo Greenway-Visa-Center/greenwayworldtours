@@ -29,6 +29,7 @@ export default async function ConsoleLayout({ children }: LayoutProps<"/admin">)
           { label: "Enquiries", href: "/admin/enquiries", icon: "mail", code: "02", badge: newEnquiries, show: can(staff.role, "enquiries.view") },
           { label: "Tours", href: "/admin/tours", icon: "route", code: "03", show: can(staff.role, "tours.manage") },
           { label: "Website content", href: "/admin/content", icon: "table_rows", code: "04", show: can(staff.role, "content.manage") },
+          { label: "Festivals", href: "/admin/festivals", icon: "calendar_month", code: "10", show: can(staff.role, "content.manage") },
           { label: "Settings", href: "/admin/settings", icon: "tune", code: "05", show: can(staff.role, "settings.manage") },
           { label: "Newsletter", href: "/admin/newsletter", icon: "email", code: "06", show: can(staff.role, "newsletter.view") },
           { label: "Staff", href: "/admin/staff", icon: "groups", code: "07", show: can(staff.role, "staff.manage") },

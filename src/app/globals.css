@@ -282,3 +282,178 @@ html.gw-cursor [data-cursor] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------ festival themes
+   src/components/festive. Every effect is decorative (aria-hidden, no pointer events). */
+@keyframes gw-fade-in {
+  from { opacity: 0; }
+}
+.gw-fade-in {
+  animation: gw-fade-in 1.4s ease-out both;
+}
+
+/* Fairy lights on the menu bar: each bulb twinkles and swings with scroll (--sway). */
+@keyframes gw-twinkle {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.5; }
+  55% { opacity: 0.62; }
+}
+.gw-bulb {
+  transform: rotate(var(--sway, 0deg));
+  animation: gw-twinkle 2s ease-in-out infinite;
+}
+
+/* Glints on the snow along the menu bar. */
+@keyframes gw-glint {
+  0%, 70%, 100% { opacity: 0; }
+  80% { opacity: 1; }
+}
+.gw-glint {
+  animation: gw-glint 4.2s ease-in-out infinite;
+}
+
+/* Frost on the airplane window glass: pale crystals growing in from the edges. */
+.gw-frost {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 66% at 50% 50%, transparent 56%, rgb(236 246 250 / 0.3) 74%, rgb(248 252 255 / 0.78) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask: radial-gradient(ellipse 74% 68% at 50% 50%, transparent 48%, #000 88%);
+  mask: radial-gradient(ellipse 74% 68% at 50% 50%, transparent 48%, #000 88%);
+}
+@keyframes gw-frost-grow {
+  from { opacity: 0; transform: scale(1.08); }
+}
+.gw-frost-in {
+  animation: gw-frost-grow 5s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+}
+
+/* Journey Pass gift wrap: a ribbon along the perforation and a bow; both untie on hover. */
+.gw-ribbon {
+  background: linear-gradient(90deg, #a61e22, #d23a33 30%, #ef6a5f 50%, #d23a33 70%, #a61e22);
+  box-shadow: inset 1.5px 0 0 #f2c14e, inset -1.5px 0 0 #f2c14e, 0 2px 6px rgb(11 26 21 / 0.2);
+  border-radius: 2px;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.6s;
+  transform-origin: 50% 100%;
+}
+@media (max-width: 699px) {
+  .gw-ribbon {
+    background: linear-gradient(180deg, #a61e22, #d23a33 30%, #ef6a5f 50%, #d23a33 70%, #a61e22);
+    box-shadow: inset 0 1.5px 0 #f2c14e, inset 0 -1.5px 0 #f2c14e, 0 2px 6px rgb(11 26 21 / 0.2);
+    transform-origin: 100% 50%;
+  }
+}
+.gw-bow {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s;
+}
+.gw-stamp {
+  transform: rotate(-11deg);
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+  transition: opacity 0.5s;
+}
+.group:hover .gw-ribbon,
+.group:focus-visible .gw-ribbon {
+  transform: scaleY(0);
+  opacity: 0;
+}
+@media (max-width: 699px) {
+  .group:hover .gw-ribbon,
+  .group:focus-visible .gw-ribbon {
+    transform: scaleX(0);
+  }
+}
+.group:hover .gw-bow,
+.group:focus-visible .gw-bow {
+  transform: translateY(-18px) rotate(-24deg) scale(0.8);
+  opacity: 0;
+}
+
+/* Slowly turning snowflake / sparkle in the greeting bar. */
+@keyframes gw-spin {
+  to { rotate: 360deg; }
+}
+.gw-spin-slow {
+  animation: gw-spin 12s linear infinite;
+}
+
+/* "Happy New Year" over the midnight fireworks. */
+@keyframes gw-finale-text {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); filter: blur(8px); }
+  12%, 78% { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+.gw-finale-text {
+  animation: gw-finale-text 8.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes gw-finale-scrim {
+  0%, 100% { opacity: 0; }
+  8%, 82% { opacity: 1; }
+}
+.gw-finale-scrim {
+  animation: gw-finale-scrim 9s ease-in-out both;
+}
+
+/* Sparkles left behind by the sleigh / plane on the flight path. */
+.gw-sparkle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  pointer-events: none;
+  z-index: 6;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* Footer: baubles sway on their strings; tree lights twinkle; the tuk-tuk drives home now and then. */
+@keyframes gw-bauble {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+.gw-bauble {
+  transform-origin: 50% 0;
+  animation: gw-bauble 4s ease-in-out infinite;
+}
+@keyframes gw-twinkle-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.gw-twinkle-dot {
+  animation: gw-twinkle-dot 1.8s ease-in-out infinite;
+}
+@keyframes gw-tuktuk {
+  0% { translate: -110px 0; }
+  62%, 100% { translate: calc(100vw + 140px) 0; }
+}
+.gw-tuktuk {
+  animation: gw-tuktuk 30s linear infinite;
+  animation-delay: 1.5s;
+  translate: -110px 0;
+}
+@keyframes gw-tuktuk-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -1.2px; }
+}
+.gw-tuktuk-bob {
+  animation: gw-tuktuk-bob 0.32s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-bulb,
+  .gw-bauble,
+  .gw-twinkle-dot,
+  .gw-tuktuk,
+  .gw-tuktuk-bob,
+  .gw-glint,
+  .gw-spin-slow,
+  .gw-frost-in,
+  .gw-fade-in {
+    animation: none;
+  }
+}

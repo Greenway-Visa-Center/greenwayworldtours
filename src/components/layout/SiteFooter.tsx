@@ -4,6 +4,7 @@ import { whatsappHref } from "@/lib/site";
 import { WorldMap } from "@/components/motion/WorldMap";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
+import { FestiveFooter } from "@/components/festive/FestiveFooter";
 
 /** Full footer (home page): newsletter, link columns, contact, giant wordmark. */
 export function SiteFooter({ site, services }: { site: SiteSettings; services: Service[] }) {
@@ -34,8 +35,9 @@ export function SiteFooter({ site, services }: { site: SiteSettings; services: S
   const socials = [...site.socials.filter((s) => s.href), { label: "WhatsApp", href: whatsappHref(site.whatsappNumber) }];
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-footer px-[clamp(20px,4vw,56px)] pb-7 pt-[clamp(72px,8vw,120px)] text-ivory max-[699px]:pb-28">
+    <footer id="contact" className="relative overflow-hidden bg-footer px-[clamp(20px,4vw,56px)] pb-7 pt-[clamp(72px,8vw,120px)] text-ivory max-[699px]:pb-28 min-[700px]:has-[.gw-winter]:pb-[clamp(104px,10vw,146px)]">
       <WorldMap className="opacity-90" />
+      <FestiveFooter />
       <div className="site-container relative flex flex-col gap-16">
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-12">
           <div className="flex max-w-[440px] flex-[1_1_340px] flex-col gap-6">
@@ -127,6 +129,7 @@ export function CompactFooter({
       className={`relative overflow-hidden bg-footer px-[clamp(20px,4vw,56px)] pt-14 text-ivory ${extraBottomPadding ? "pb-[110px] min-[1100px]:pb-7" : "pb-28 min-[700px]:pb-7"}`}
     >
       <WorldMap />
+      <FestiveFooter variant="compact" />
       <div className="site-container relative flex flex-wrap items-center justify-between gap-6">
         <span className="font-serif text-[clamp(28px,3vw,40px)] leading-[1.05]">
           {heading} <em className="italic text-lime">{emphasis}</em>

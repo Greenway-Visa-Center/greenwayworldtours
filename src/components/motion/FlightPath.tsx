@@ -2,6 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { onScroll, reducedMotion } from "@/lib/motion/core";
+import { useFestival } from "@/components/festive/FestivalProvider";
+import { Sleigh } from "@/components/festive/art";
+
+const MAX_SPARKLES = 40;
 
 /**
  * The dashed flight line that draws itself down the home page as you scroll,
@@ -11,6 +15,10 @@ import { onScroll, reducedMotion } from "@/lib/motion/core";
 export function FlightPath() {
   const svgRef = useRef<SVGSVGElement>(null);
   const planeRef = useRef<HTMLDivElement>(null);
+  const f = useFestival();
+  // Festival extras: Santa's sleigh instead of the plane (Christmas) and a sparkle trail.
+  const sleigh = Boolean(f && f.id === "christmas" && f.motion);
+  const trail = sleigh ? "christmas" : f && f.id === "newYear" && f.motion ? "newYear" : null;
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -25,6 +33,33 @@ export function FlightPath() {
     let total = 0;
     let lut: [number, number][] = [];
     let cTop = 0;
+    let facing = 1;
+    let last: { x: number; y: number } | null = null;
+    let live = 0;
+    const sparkle = (x: number, y: number) => {
+      if (!trail || live >= MAX_SPARKLES) return;
+      const el = document.createElement("span");
+      el.className = "gw-sparkle";
+      const gold = trail === "newYear" || Math.random() < 0.45;
+      el.style.color = gold ? "#F2C14E" : "#FFFFFF";
+      el.style.filter = `drop-shadow(0 0 4px ${gold ? "rgba(242,193,78,.9)" : "rgba(255,255,255,.9)"})`;
+      container.appendChild(el);
+      live++;
+      const jx = (Math.random() - 0.5) * 18;
+      const jy = (Math.random() - 0.5) * 18;
+      const sc = 0.6 + Math.random() * 0.8;
+      const anim = el.animate(
+        [
+          { transform: `translate(${x}px,${y}px) scale(${sc}) rotate(0deg)`, opacity: 1 },
+          { transform: `translate(${x + jx}px,${y + jy + 14}px) scale(0) rotate(160deg)`, opacity: 0 },
+        ],
+        { duration: 900 + Math.random() * 600, easing: "cubic-bezier(.2,.7,.3,1)" },
+      );
+      anim.onfinish = anim.oncancel = () => {
+        el.remove();
+        live--;
+      };
+    };
 
     const update = () => {
       if (!total) return;
@@ -42,9 +77,22 @@ export function FlightPath() {
       mpath.setAttribute("stroke-dashoffset", String(total - L));
       const p = prog.getPointAtLength(L);
       const q = prog.getPointAtLength(Math.min(total, L + 3));
-      const a = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI + 90;
       plane.style.opacity = L < 2 ? "0" : "1";
-      plane.style.transform = `translate(${p.x}px,${p.y}px) rotate(${a.toFixed(1)}deg)`;
+      if (sleigh) {
+        // The sleigh stays upright: it faces the way it is flying and tilts up to 35°.
+        const dx = q.x - p.x;
+        const dy = q.y - p.y;
+        if (Math.abs(dx) > 0.4) facing = dx > 0 ? 1 : -1;
+        const tilt = Math.max(-35, Math.min(35, (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI));
+        plane.style.transform = `translate(${p.x}px,${p.y}px) rotate(${(tilt * facing).toFixed(1)}deg) scaleX(${facing})`;
+      } else {
+        const a = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI + 90;
+        plane.style.transform = `translate(${p.x}px,${p.y}px) rotate(${a.toFixed(1)}deg)`;
+      }
+      if (trail && L >= 2) {
+        if (last && Math.hypot(p.x - last.x, p.y - last.y) > 14) sparkle(p.x, p.y);
+        if (!last || Math.hypot(p.x - last.x, p.y - last.y) > 14) last = { x: p.x, y: p.y };
+      }
     };
 
     const build = () => {
@@ -61,7 +109,11 @@ export function FlightPath() {
       const small = W < 760;
       const m = small ? 6 : Math.max(26, W * 0.028);
       const size = small ? 24 : 38;
-      Object.assign(plane.style, { width: `${size}px`, height: `${size}px`, margin: `-${size / 2}px 0 0 -${size / 2}px`, fontSize: small ? "15px" : "22px" });
+      const w = sleigh ? (small ? 44 : 74) : size;
+      const h = sleigh ? (small ? 22 : 36) : size;
+      // On phones the sleigh rides with its centre near the edge, so nudge it inward to stay on screen.
+      const shift = sleigh && small ? 10 : 0;
+      Object.assign(plane.style, { width: `${w}px`, height: `${h}px`, margin: `-${h / 2}px 0 0 -${w / 2 - shift}px`, fontSize: small ? "15px" : "22px" });
       const y = (s: HTMLElement) => s.getBoundingClientRect().top + window.scrollY - cTop;
       const h0 = secs[0];
       let cx = W * 0.5;
@@ -100,8 +152,9 @@ export function FlightPath() {
       off();
       clearTimeout(t);
       clearTimeout(first);
+      container.querySelectorAll(".gw-sparkle").forEach((el) => el.remove());
     };
-  }, []);
+  }, [sleigh, trail]);
 
   return (
     <>
@@ -121,9 +174,13 @@ export function FlightPath() {
       <div
         ref={planeRef}
         aria-hidden="true"
-        className="icon pointer-events-none absolute left-0 top-0 z-[7] -ml-[19px] -mt-[19px] grid h-[38px] w-[38px] place-items-center rounded-full bg-lime text-[22px] text-forest opacity-0 shadow-[0_0_0_6px_rgba(183,223,98,.18),0_8px_24px_rgba(11,26,21,.3)]"
+        className={`pointer-events-none absolute left-0 top-0 z-[7] -ml-[19px] -mt-[19px] grid h-[38px] w-[38px] place-items-center rounded-full opacity-0 ${
+          sleigh
+            ? "bg-[#C42B2B] text-ivory shadow-[0_0_0_4px_rgba(242,193,78,.35),0_8px_24px_rgba(11,26,21,.3)]"
+            : "icon bg-lime text-[22px] text-forest shadow-[0_0_0_6px_rgba(183,223,98,.18),0_8px_24px_rgba(11,26,21,.3)]"
+        }`}
       >
-        flight
+        {sleigh ? <Sleigh className="h-[72%] w-[78%]" /> : "flight"}
       </div>
     </>
   );

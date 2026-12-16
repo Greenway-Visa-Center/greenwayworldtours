@@ -20,10 +20,14 @@ config({ path: ".env.local", quiet: true });
 const args = process.argv.slice(2);
 const nextBin = path.resolve("node_modules/next/dist/bin/next");
 
-function startNext(env) {
+/** Runs next dev; when it stops, awaits beforeExit (closing the database cleanly) before exiting. */
+function startNext(env, beforeExit = async () => {}) {
   const child = spawn(process.execPath, [nextBin, "dev", ...args], { stdio: "inherit", env: { ...process.env, ...env } });
-  child.on("exit", (code) => process.exit(code ?? 0));
-  for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => child.kill(sig));
+  child.on("exit", async (code) => {
+    await beforeExit();
+    process.exit(code ?? 0);
+  });
+  for (const sig of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(sig, () => child.kill(sig));
   return child;
 }
 
@@ -53,10 +57,11 @@ if (remote) {
   }
   console.log(`▲ Database: local PGlite (.data/pglite) on 127.0.0.1:${port}`);
 
+  // Close the database cleanly before exiting: a hard stop mid-write can leave .data/pglite unreadable.
   const close = async () => {
+    console.log("▲ Database: closing…");
     await server.stop().catch(() => {});
     await db.close().catch(() => {});
   };
-  const child = startNext({ LOCAL_DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${port}/postgres` });
-  child.on("exit", () => void close());
+  startNext({ LOCAL_DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${port}/postgres` }, close);
 }

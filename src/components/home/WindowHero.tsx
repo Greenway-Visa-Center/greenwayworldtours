@@ -10,6 +10,7 @@ import { BackgroundVideo } from "@/components/ui/BackgroundVideo";
 import { Photo } from "@/components/ui/Photo";
 import { Cta } from "@/components/ui/Cta";
 import { QuickSearch } from "./QuickSearch";
+import { FestiveHeroSky, FestiveWindowFrost, FestiveWindowSnow } from "@/components/festive/FestiveSlots";
 
 /**
  * "Window seat" hero.
@@ -170,11 +171,13 @@ export function WindowHero({ shots }: { shots: ImageRef[] }) {
         className={`${motion ? "sticky top-0 h-svh" : "relative min-h-svh"} overflow-hidden bg-[radial-gradient(70%_80%_at_72%_45%,#21493A_0%,#122C23_48%,#0B1A15_100%)]`}
       >
         <div aria-hidden="true" className="stars absolute inset-0 opacity-[.18]" />
+        <FestiveHeroSky />
 
         {/* The view: full-screen layer clipped to the window shape (JS). */}
         {motion && (
           <div ref={mediaRef} aria-hidden="true" className="absolute inset-0 z-[1] [clip-path:inset(50%_round_0)]">
             {view}
+            <FestiveWindowSnow />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,26,21,.25)_0%,rgba(11,26,21,0)_30%,rgba(11,26,21,0)_60%,rgba(11,26,21,.5)_100%)]" />
             <div ref={nightRef} className="absolute inset-0 bg-night opacity-0" />
           </div>
@@ -182,6 +185,7 @@ export function WindowHero({ shots }: { shots: ImageRef[] }) {
         {motion && (
           <div ref={bezelRef} aria-hidden="true" className="pointer-events-none absolute z-[2]" style={{ boxShadow: FRAME }}>
             {glass}
+            <FestiveWindowFrost />
           </div>
         )}
 
@@ -229,6 +233,7 @@ export function WindowHero({ shots }: { shots: ImageRef[] }) {
                   <span className="absolute inset-0 overflow-hidden rounded-[inherit]" style={{ boxShadow: FRAME }}>
                     {view}
                     {glass}
+                    <FestiveWindowFrost />
                   </span>
                 )}
                 {/* Window shade: slides up on load (pure CSS, waits for the intro). */}

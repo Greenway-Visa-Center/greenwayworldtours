@@ -32,6 +32,7 @@ const LABELS: Record<ContentKey, string> = {
   stats: "departures board",
   contactFaqs: "contact page questions",
   group: "Our Group page",
+  festivals: "festival themes",
 };
 
 function permissionFor(key: ContentKey): Permission {

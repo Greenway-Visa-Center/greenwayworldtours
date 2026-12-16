@@ -1,5 +1,6 @@
 import type { Stat } from "@/content/types";
 import { SplitFlap } from "@/components/motion/SplitFlap";
+import { FestiveBoardRow } from "@/components/festive/FestiveSlots";
 
 const STATUS_BG: Record<Stat["status"], string> = { "ON TIME": "bg-lime", BOARDING: "bg-amber", LANDED: "bg-lime" };
 
@@ -33,6 +34,7 @@ export function StatsBoard({ stats }: { stats: Stat[] }) {
             <span>DESTINATION</span>
             <span className="text-right">COUNT</span>
           </div>
+          <FestiveBoardRow cols={cols} />
           <dl className="m-0">
             {stats.map((s) => (
               <div key={s.flight} className={`${cols} items-center border-b border-ivory/7 px-1 py-[18px]`}>

@@ -8,6 +8,7 @@ import { EASE, reducedMotion } from "@/lib/motion/core";
 import { Logo } from "./Logo";
 import { CtaGlyph } from "@/components/ui/Cta";
 import { Icon } from "@/components/ui/Icon";
+import { FestiveAnnouncement, FestiveHeaderDecor } from "@/components/festive/FestiveHeader";
 
 /**
  * Floating pill navigation. Transparent over dark heroes, frosted glass once
@@ -99,7 +100,7 @@ export function SiteHeader({ whatsapp, phoneDisplay }: { whatsapp: string; phone
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex max-w-[1360px] items-center gap-3 rounded-full border py-2 pl-3 pr-2 min-[400px]:gap-5 min-[400px]:pl-[18px] transition-[background,box-shadow,border-color,color] duration-500"
+          className="relative mx-auto flex max-w-[1360px] items-center gap-3 rounded-full border py-2 pl-3 pr-2 min-[400px]:gap-5 min-[400px]:pl-[18px] transition-[background,box-shadow,border-color,color] duration-500"
           style={{
             background: sc ? "rgba(247,247,242,.72)" : "rgba(247,247,242,0)",
             backdropFilter: sc ? "blur(18px) saturate(1.4)" : "none",
@@ -148,7 +149,9 @@ export function SiteHeader({ whatsapp, phoneDisplay }: { whatsapp: string; phone
           >
             <Icon name="menu" className="text-[22px]" />
           </button>
+          <FestiveHeaderDecor />
         </nav>
+        <FestiveAnnouncement />
       </header>
 
       {open && (

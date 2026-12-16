@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { REGIONS, TOUR_CATEGORIES } from "@/content/types";
+import { FESTIVAL_IDS, FESTIVAL_MODES, FESTIVAL_SCOPES, FESTIVAL_STRENGTHS, FESTIVALS, daysBetween, formatYmd, isValidYmd } from "@/lib/festivals";
 
 /*
  * Validation for everything staff can edit in the console. Every value is checked here before it's
@@ -213,6 +214,52 @@ export const groupSchema = z.object({
   milestones: z.array(z.object({ when: required(20, "The year"), title: required(100, "The title"), text: text(400) })).max(20),
 });
 
+/* ---------- Festival themes (Admin → Festivals) ---------- */
+
+const ymdDate = z.string().trim().refine(isValidYmd, "Choose a date.");
+
+const festivalSchema = z
+  .object({
+    mode: z.enum(FESTIVAL_MODES),
+    start: ymdDate,
+    end: ymdDate,
+    greeting: text(120),
+    linkLabel: text(40),
+    linkHref: z.union([safeHref, internalHref], { error: "Use a page on this site (starting with /) or a full https:// link." }),
+    strength: z.enum(FESTIVAL_STRENGTHS),
+    scope: z.enum(FESTIVAL_SCOPES),
+  })
+  .superRefine((f, ctx) => {
+    if (f.linkHref && !f.linkLabel) ctx.addIssue({ code: "custom", path: ["linkLabel"], message: "Add the link text, e.g. See festive offers." });
+    if (f.linkLabel && !f.linkHref) ctx.addIssue({ code: "custom", path: ["linkHref"], message: "Add where the link goes, e.g. /tours." });
+    if (f.mode === "scheduled" && isValidYmd(f.start) && isValidYmd(f.end)) {
+      const days = daysBetween(f.start, f.end);
+      if (days < 0) ctx.addIssue({ code: "custom", path: ["end"], message: "The last day must be on or after the first day." });
+      else if (days > 92) ctx.addIssue({ code: "custom", path: ["end"], message: "A theme can run for up to 3 months." });
+    }
+  });
+
+export const festivalsSchema = z
+  .object(Object.fromEntries(FESTIVAL_IDS.map((id) => [id, festivalSchema.optional()])) as Record<(typeof FESTIVAL_IDS)[number], z.ZodOptional<typeof festivalSchema>>)
+  .superRefine((all, ctx) => {
+    const entries = FESTIVAL_IDS.flatMap((id) => (all[id] ? [[id, all[id]!] as const] : []));
+    const on = entries.filter(([, f]) => f.mode === "on");
+    for (const [id] of on.slice(1)) {
+      ctx.addIssue({ code: "custom", path: [id, "mode"], message: `Only one theme can be on at a time. Switch ${FESTIVALS[on[0][0]].name} off first.` });
+    }
+    // Scheduled themes can't overlap, so it's always clear which one is showing.
+    const sched = entries.filter(([, f]) => f.mode === "scheduled" && isValidYmd(f.start) && isValidYmd(f.end));
+    for (let i = 0; i < sched.length; i++) {
+      for (let j = i + 1; j < sched.length; j++) {
+        const [a, fa] = sched[i];
+        const [b, fb] = sched[j];
+        if (fa.start <= fb.end && fb.start <= fa.end) {
+          ctx.addIssue({ code: "custom", path: [b, "start"], message: `Overlaps ${FESTIVALS[a].name} (${formatYmd(fa.start)} – ${formatYmd(fa.end)}). Only one theme can show at a time.` });
+        }
+      }
+    }
+  });
+
 /** Every key stored in the site_content table, with its schema. */
 export const CONTENT_SCHEMAS = {
   site: siteSchema,
@@ -228,6 +275,7 @@ export const CONTENT_SCHEMAS = {
   stats: statsSchema,
   contactFaqs: contactFaqsSchema,
   group: groupSchema,
+  festivals: festivalsSchema,
 } as const;
 
 export type ContentKey = keyof typeof CONTENT_SCHEMAS;

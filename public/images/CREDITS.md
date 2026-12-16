@@ -27,3 +27,13 @@ The photographer is taken from the original download file name.
 | `plan/maldives.jpg` | MLE.jpg | 2026-12-15 |
 | `plan/india.jpg` | DEL.jpg | 2026-12-15 |
 | `hero/2`–`5`, `tours/*`, `experiences/safaris`, `train-rides`, `temples`, `gallery/2`, `4`, `6`, `8`, `og/default.jpg` | Photos from the Cultural, Nature, North to South, Scenic and Sri Ramayana folders | 2026-12-15 |
+| `tours/sri-ramayana/4`, `tours/nature/2`, `4`, `5`, `experiences/cultural-villages`, `gallery/3`, `plan/other` | Added directly to the slots (originals in `photo-originals/added-2026-12-16/`) | 2026-12-16 |
+| `experiences/whale-watching.jpg` | Added directly to the slot. Has a photographer's credit printed in the corner: check the licence | 2026-12-16 |
+
+## Greenway's own photos and logos
+
+| File | Notes | Date added |
+|---|---|---|
+| `about/passport.jpg`, `about/story.jpg`, `about/office.jpg` | Office and team photos | 2026-12-16 |
+| `group/chairman.webp` | Dr. Santha Jayasundara | 2026-12-16 |
+| `group/logos/*.jpg` | Logos of the Greenway Group companies | 2026-12-16 |

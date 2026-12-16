@@ -5,6 +5,7 @@ import { tripLength } from "@/lib/site";
 import { Photo } from "@/components/ui/Photo";
 import { Icon } from "@/components/ui/Icon";
 import { viaPlaces } from "@/lib/places";
+import { FestiveRibbon } from "@/components/festive/FestiveSlots";
 
 export const formatFare = (tour: Pick<Tour, "priceFrom">) =>
   tour.priceFrom ? `From USD ${tour.priceFrom.toLocaleString("en-US")}` : "From USD —";
@@ -89,6 +90,7 @@ export function JourneyPassCard({
         </div>
       </div>
       <div className="relative flex flex-none flex-row justify-between gap-[18px] rounded-[22px] border-t-2 border-dashed border-forest/28 bg-paper p-[22px] transition-transform duration-[600ms] ease-out-expo [transform-origin:50%_0] group-hover:translate-y-2.5 group-hover:-rotate-[1.2deg] min-[700px]:w-[190px] min-[700px]:flex-col min-[700px]:border-l-2 min-[700px]:border-t-0 min-[700px]:[transform-origin:0_50%] min-[700px]:group-hover:translate-x-3 min-[700px]:group-hover:translate-y-0 min-[700px]:group-hover:rotate-2">
+        <FestiveRibbon />
         <div className="flex min-w-0 flex-col gap-2">
           <span className={mono9}>FARE · PER PERSON</span>
           <span className="font-serif text-[32px] leading-none">{formatFare(tour)}</span>
