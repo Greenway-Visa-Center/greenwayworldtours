@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { hasDb } from "@/lib/db";
 import { auth } from "./auth";
+import { authSecretOk } from "./ready";
 import { can, isRole, requiresTwoFactor, type Permission, type Role } from "./roles";
 
 export type StaffUser = {
@@ -19,7 +20,7 @@ export type StaffUser = {
 
 /** The signed-in staff member, or null. Cached for the duration of one request. */
 export const getStaff = cache(async (): Promise<StaffUser | null> => {
-  if (!hasDb) return null;
+  if (!hasDb || !authSecretOk) return null;
   const session = await auth.api.getSession({ headers: await headers() });
   const u = session?.user;
   if (!u || u.banned || !isRole(u.role)) return null;
