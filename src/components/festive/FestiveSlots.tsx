@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { daysToChristmas, daysToNewYear, newYearTarget } from "@/lib/festivals";
 import { Bow } from "./art";
-import { useFestival, type FestivalState } from "./FestivalProvider";
+import { useFestival, useFinale, type FestivalState } from "./FestivalProvider";
 
 /*
  * Small "slots" placed inside existing sections. Each renders nothing unless a festival theme is
@@ -162,9 +162,9 @@ const FINALE_KEY = "gwt_ny_finale";
 /** Page-wide effects: gentle snowfall (Christmas); confetti and the midnight finale (New Year). */
 export function FestiveLayer() {
   const f = useFestival();
+  const { play: wantFinale, force: forceFinale } = useFinale();
   const [finale, setFinale] = useState(false);
   const year = newYearTarget().year;
-  const wantFinale = Boolean(f && f.id === "newYear" && f.motion && (f.forceFinale || f.celebrating));
 
   useEffect(() => {
     if (!wantFinale) return;
@@ -175,8 +175,8 @@ export function FestiveLayer() {
       sessionStorage.setItem(key, "1");
     } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- start the once-per-visit celebration
-    if (!seen || f?.forceFinale) setFinale(true);
-  }, [wantFinale, year, f?.forceFinale]);
+    if (!seen || forceFinale) setFinale(true);
+  }, [wantFinale, year, forceFinale]);
 
   // New Year: a "Plan your trip" click pops confetti from the button.
   const party = Boolean(f && f.id === "newYear" && f.motion);
@@ -194,14 +194,16 @@ export function FestiveLayer() {
     return () => document.removeEventListener("click", onClick, true);
   }, [party]);
 
-  if (!f) return null;
-  const everywhere = f.settings.strength === "full" || (f.settings.strength === "normal" && f.isHome);
-  const snow = f.id === "christmas" && f.motion && everywhere;
+  // The finale below still renders when this page is outside the theme's scope (f is null).
+  const density = f?.settings.strength === "full" ? 1.2 : 1;
+  const everywhere = Boolean(f && (f.settings.strength === "full" || (f.settings.strength === "normal" && f.isHome)));
+  const snow = Boolean(f && f.id === "christmas" && f.motion && everywhere);
 
+  if (!f && !finale) return null;
   return (
     <>
-      {snow && <Snowfall mode="page" density={f.settings.strength === "full" ? 1.2 : 1} />}
-      {party && everywhere && <Confetti mode="ambient" density={f.settings.strength === "full" ? 1.2 : 1} />}
+      {snow && <Snowfall mode="page" density={density} />}
+      {party && everywhere && <Confetti mode="ambient" density={density} />}
       {party && <Confetti mode="pops" />}
       {finale && (
         <>

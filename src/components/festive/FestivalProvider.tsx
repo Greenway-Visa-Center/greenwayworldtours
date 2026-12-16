@@ -42,6 +42,24 @@ export function useFestival(): FestivalState | null {
   return useContext(Ctx);
 }
 
+/**
+ * The New Year midnight finale. Unlike useFestival() this ignores the
+ * "Home page only" setting: the moment plays on whatever page the
+ * visitor happens to be on at midnight.
+ */
+export interface FinaleState {
+  /** Midnight has passed (or a preview) and the visitor allows animation. */
+  play: boolean;
+  /** Preview of the finale (?finale=1). */
+  force: boolean;
+}
+
+const FinaleCtx = createContext<FinaleState>({ play: false, force: false });
+
+export function useFinale(): FinaleState {
+  return useContext(FinaleCtx);
+}
+
 function store(kind: "local" | "session", key: string, value?: string | null): string | null {
   try {
     const s = kind === "local" ? localStorage : sessionStorage;
@@ -88,7 +106,8 @@ export function FestivalProvider({ config, children }: { config: FestivalsConfig
     setOff(off);
   }, []);
 
-  const value = useMemo<FestivalState | null>(() => {
+  // The theme that is on right now, before the "Home page only" setting is applied.
+  const current = useMemo(() => {
     if (!ready) return null;
     let active = activeFestival(config, now);
     let isPreview = false;
@@ -98,9 +117,15 @@ export function FestivalProvider({ config, children }: { config: FestivalsConfig
       isPreview = Boolean(active);
     }
     if (!active) return null;
+    const celebrating = active.id === "newYear" && now >= newYearTarget(now).at;
+    return { active, isPreview, celebrating };
+  }, [ready, config, now, preview]);
+
+  const value = useMemo<FestivalState | null>(() => {
+    if (!current) return null;
+    const { active, isPreview, celebrating } = current;
     const isHome = pathname === "/";
     if (active.settings.scope === "home" && !isHome && !isPreview) return null;
-    const celebrating = active.id === "newYear" && now >= newYearTarget(now).at;
     return {
       id: active.id,
       settings: active.settings,
@@ -113,10 +138,18 @@ export function FestivalProvider({ config, children }: { config: FestivalsConfig
       effectsOff,
       setEffectsOff,
     };
-  }, [ready, config, now, preview, pathname, effectsOff, reduced, forceFinale, setEffectsOff]);
+  }, [current, pathname, effectsOff, reduced, forceFinale, setEffectsOff]);
+
+  const isNewYear = current?.active.id === "newYear";
+  const celebrating = Boolean(current?.celebrating);
+  const motion = !effectsOff && !reduced;
+  const finale = useMemo<FinaleState>(
+    () => ({ play: isNewYear && motion && (celebrating || forceFinale), force: isNewYear && forceFinale }),
+    [isNewYear, motion, celebrating, forceFinale],
+  );
 
   // New Year: switch to the celebration exactly at midnight (the 20 s check could be late).
-  const waitingForMidnight = value?.id === "newYear" && !value.celebrating;
+  const waitingForMidnight = isNewYear && !celebrating;
   useEffect(() => {
     if (!waitingForMidnight) return;
     const ms = newYearTarget().at - Date.now();
@@ -125,5 +158,9 @@ export function FestivalProvider({ config, children }: { config: FestivalsConfig
     return () => clearTimeout(t);
   }, [waitingForMidnight, now]);
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      <FinaleCtx.Provider value={finale}>{children}</FinaleCtx.Provider>
+    </Ctx.Provider>
+  );
 }
