@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { onScroll, reducedMotion } from "@/lib/motion/core";
 import { useFestival } from "@/components/festive/FestivalProvider";
 import { Sleigh } from "@/components/festive/art";
+import { newYearTarget } from "@/lib/festivals";
 
 const MAX_SPARKLES = 40;
 
@@ -18,7 +19,9 @@ export function FlightPath() {
   const f = useFestival();
   // Festival extras: Santa's sleigh instead of the plane (Christmas) and a sparkle trail.
   const sleigh = Boolean(f && f.id === "christmas" && f.motion);
-  const trail = sleigh ? "christmas" : f && f.id === "newYear" && f.motion ? "newYear" : null;
+  // New Year: a gold plane towing a "HAPPY <year>" banner (wide screens) with a gold sparkle trail.
+  const banner = Boolean(f && f.id === "newYear" && f.motion);
+  const trail = sleigh ? "christmas" : banner ? "newYear" : null;
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -177,10 +180,25 @@ export function FlightPath() {
         className={`pointer-events-none absolute left-0 top-0 z-[7] -ml-[19px] -mt-[19px] grid h-[38px] w-[38px] place-items-center rounded-full opacity-0 ${
           sleigh
             ? "bg-[#C42B2B] text-ivory shadow-[0_0_0_4px_rgba(242,193,78,.35),0_8px_24px_rgba(11,26,21,.3)]"
-            : "icon bg-lime text-[22px] text-forest shadow-[0_0_0_6px_rgba(183,223,98,.18),0_8px_24px_rgba(11,26,21,.3)]"
+            : banner
+              ? "icon bg-[linear-gradient(135deg,#FFE9A8,#F2C14E_55%,#C9962F)] text-[22px] text-night shadow-[0_0_0_6px_rgba(242,193,78,.22),0_0_22px_rgba(242,193,78,.55),0_8px_24px_rgba(11,26,21,.3)]"
+              : "icon bg-lime text-[22px] text-forest shadow-[0_0_0_6px_rgba(183,223,98,.18),0_8px_24px_rgba(11,26,21,.3)]"
         }`}
       >
         {sleigh ? <Sleigh className="h-[72%] w-[78%]" /> : "flight"}
+        {banner && (
+          // In the plane's own frame the nose points up, so "behind" is below: the banner trails after it.
+          <span className="absolute left-1/2 top-full flex -translate-x-1/2 flex-col items-center max-[759px]:hidden">
+            <span className="h-[18px] w-px bg-[linear-gradient(#F2C14E,rgba(242,193,78,.4))]" />
+            <span
+              className="gw-banner rounded-[3px] border border-[#D9A441] bg-[linear-gradient(90deg,#FFF6DC,#FFFFFF_45%,#F7E7B8)] px-[4px] py-2.5 text-[10px] font-bold leading-none tracking-[.28em] text-forest shadow-[0_6px_16px_rgba(11,26,21,.25)] [writing-mode:vertical-rl]"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              {/* turned so it reads top to bottom while the plane flies down the page */}
+              <span className="block rotate-180">HAPPY {newYearTarget().year} ✦</span>
+            </span>
+          </span>
+        )}
       </div>
     </>
   );

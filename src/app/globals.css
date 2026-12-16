@@ -387,14 +387,14 @@ html.gw-cursor [data-cursor] {
   100% { opacity: 0; transform: translateY(-12px); }
 }
 .gw-finale-text {
-  animation: gw-finale-text 8.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: gw-finale-text 8.6s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both;
 }
 @keyframes gw-finale-scrim {
   0%, 100% { opacity: 0; }
   8%, 82% { opacity: 1; }
 }
 .gw-finale-scrim {
-  animation: gw-finale-scrim 9s ease-in-out both;
+  animation: gw-finale-scrim 10.5s ease-in-out both;
 }
 
 /* Sparkles left behind by the sleigh / plane on the flight path. */
@@ -427,14 +427,47 @@ html.gw-cursor [data-cursor] {
 .gw-twinkle-dot {
   animation: gw-twinkle-dot 1.8s ease-in-out infinite;
 }
-@keyframes gw-tuktuk {
-  0% { translate: -110px 0; }
-  62%, 100% { translate: calc(100vw + 140px) 0; }
+/* Christmas footer scene: the hill-country train, the tuk-tuk, lit windows, chimney smoke, the sleigh across the moon. */
+@keyframes gw-ella-train {
+  0% { transform: translateX(0); }
+  50%, 100% { transform: translateX(-1560px); }
 }
-.gw-tuktuk {
-  animation: gw-tuktuk 30s linear infinite;
-  animation-delay: 1.5s;
-  translate: -110px 0;
+.gw-ella-train {
+  animation: gw-ella-train 36s linear 2s infinite both;
+}
+@keyframes gw-ella-tuk {
+  0% { transform: translateX(0); }
+  55%, 100% { transform: translateX(1660px); }
+}
+.gw-ella-tuk {
+  animation: gw-ella-tuk 28s linear 9s infinite both;
+}
+@keyframes gw-window {
+  0%, 40%, 100% { opacity: 1; }
+  50%, 88% { opacity: 0.25; }
+}
+.gw-window {
+  animation: gw-window 9s steps(1) infinite;
+}
+@keyframes gw-smoke {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(10px, -26px) scale(2.2); opacity: 0; }
+}
+.gw-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gw-smoke 3.6s ease-out infinite;
+}
+@keyframes gw-moon-sleigh {
+  0% { left: -14%; translate: 0 8px; opacity: 1; }
+  12% { translate: 0 -10px; }
+  24% { left: 104%; translate: 0 2px; opacity: 1; }
+  24.1%, 100% { left: 104%; opacity: 0; }
+}
+.gw-moon-sleigh {
+  margin-top: -11px;
+  animation: gw-moon-sleigh 26s linear 5s infinite both;
 }
 @keyframes gw-tuktuk-bob {
   0%, 100% { translate: 0 0; }
@@ -444,11 +477,27 @@ html.gw-cursor [data-cursor] {
   animation: gw-tuktuk-bob 0.32s ease-in-out infinite;
 }
 
+/* New Year: the towed banner ripples in the wind. */
+@keyframes gw-banner {
+  0%, 100% { transform: skewX(0deg) scaleX(1); }
+  30% { transform: skewX(4deg) scaleX(0.92); }
+  65% { transform: skewX(-3deg) scaleX(1.04); }
+}
+.gw-banner {
+  transform-origin: 50% 0;
+  animation: gw-banner 0.9s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gw-bulb,
+  .gw-banner,
   .gw-bauble,
   .gw-twinkle-dot,
-  .gw-tuktuk,
+  .gw-ella-train,
+  .gw-ella-tuk,
+  .gw-window,
+  .gw-smoke,
+  .gw-moon-sleigh,
   .gw-tuktuk-bob,
   .gw-glint,
   .gw-spin-slow,

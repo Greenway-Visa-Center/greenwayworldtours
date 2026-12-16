@@ -13,6 +13,7 @@ import { useFestival, type FestivalState } from "./FestivalProvider";
 
 const Snowfall = dynamic(() => import("./effects/Snowfall"), { ssr: false });
 const Fireworks = dynamic(() => import("./effects/Fireworks"), { ssr: false });
+const Confetti = dynamic(() => import("./effects/Confetti"), { ssr: false });
 
 const animated = (f: FestivalState | null, id: FestivalState["id"]) => Boolean(f && f.id === id && f.motion && f.settings.strength !== "subtle");
 
@@ -36,7 +37,7 @@ export function FestiveHeroSky() {
   const f = useFestival();
   return animated(f, "newYear") ? (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      <Fireworks mode="sky" />
+      <Fireworks mode="sky" year={newYearTarget().year} />
     </div>
   ) : null;
 }
@@ -158,7 +159,7 @@ export function FestiveRibbon() {
 
 const FINALE_KEY = "gwt_ny_finale";
 
-/** Page-wide effects: gentle snowfall (Christmas) and the midnight finale (New Year). */
+/** Page-wide effects: gentle snowfall (Christmas); confetti and the midnight finale (New Year). */
 export function FestiveLayer() {
   const f = useFestival();
   const [finale, setFinale] = useState(false);
@@ -177,18 +178,37 @@ export function FestiveLayer() {
     if (!seen || f?.forceFinale) setFinale(true);
   }, [wantFinale, year, f?.forceFinale]);
 
+  // New Year: a "Plan your trip" click pops confetti from the button.
+  const party = Boolean(f && f.id === "newYear" && f.motion);
+  useEffect(() => {
+    if (!party) return;
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='/plan-your-trip']");
+      if (!a) return;
+      const r = a.getBoundingClientRect();
+      const x = e.detail ? e.clientX : r.left + r.width / 2;
+      const y = e.detail ? e.clientY : r.top + r.height / 2;
+      window.dispatchEvent(new CustomEvent("gw-confetti", { detail: { x, y } }));
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [party]);
+
   if (!f) return null;
-  const snow = f.id === "christmas" && f.motion && (f.settings.strength === "full" || (f.settings.strength === "normal" && f.isHome));
+  const everywhere = f.settings.strength === "full" || (f.settings.strength === "normal" && f.isHome);
+  const snow = f.id === "christmas" && f.motion && everywhere;
 
   return (
     <>
       {snow && <Snowfall mode="page" density={f.settings.strength === "full" ? 1.2 : 1} />}
+      {party && everywhere && <Confetti mode="ambient" density={f.settings.strength === "full" ? 1.2 : 1} />}
+      {party && <Confetti mode="pops" />}
       {finale && (
         <>
-          <Fireworks mode="finale" duration={9000} onDone={() => setFinale(false)} />
+          <Fireworks mode="finale" duration={10000} year={year} onDone={() => setFinale(false)} />
           <div aria-hidden="true" className="gw-finale-scrim pointer-events-none fixed inset-0 z-[47] bg-[radial-gradient(70%_65%_at_50%_50%,rgba(11,26,21,.95)_0%,rgba(11,26,21,.86)_55%,rgba(11,26,21,.7)_100%)]" />
           <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[49] grid place-items-center">
-            <div className="gw-finale-text flex flex-col items-center gap-3 text-center text-ivory">
+            <div className="gw-finale-text flex flex-col pt-[12vh] items-center gap-3 text-center text-ivory">
               <span className="font-mono text-[clamp(11px,1.2vw,14px)] font-medium tracking-[.3em] text-[#F2C14E]">GW 0101 · NOW LANDING</span>
               <span className="font-serif text-[clamp(48px,9vw,140px)] leading-[.95] [text-shadow:0_6px_40px_rgba(11,26,21,.55)]">
                 Happy New Year

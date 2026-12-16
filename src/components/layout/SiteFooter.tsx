@@ -35,7 +35,7 @@ export function SiteFooter({ site, services }: { site: SiteSettings; services: S
   const socials = [...site.socials.filter((s) => s.href), { label: "WhatsApp", href: whatsappHref(site.whatsappNumber) }];
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-footer px-[clamp(20px,4vw,56px)] pb-7 pt-[clamp(72px,8vw,120px)] text-ivory max-[699px]:pb-28 min-[700px]:has-[.gw-winter]:pb-[clamp(104px,10vw,146px)]">
+    <footer id="contact" className="relative overflow-hidden bg-footer px-[clamp(20px,4vw,56px)] pb-7 pt-[clamp(72px,8vw,120px)] text-ivory max-[699px]:pb-28 has-[.gw-winter]:pb-[clamp(150px,13vw,190px)] max-[699px]:has-[.gw-winter]:pb-[150px]">
       <WorldMap className="opacity-90" />
       <FestiveFooter />
       <div className="site-container relative flex flex-col gap-16">

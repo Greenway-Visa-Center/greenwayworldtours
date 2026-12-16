@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
+import { Sleigh } from "./art";
 import { useFestival } from "./FestivalProvider";
 
 /*
@@ -143,64 +144,208 @@ function darken(hex: string) {
   return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
 }
 
-/* ---------------------------------------------------------------- snowy hillside */
+/* ---------------------------------------------------------------- Christmas night in the hills */
 
+/*
+ * One landscape drawn in a fixed 1440 × 220 space, scaled to fit the footer's width and cropped
+ * from the top/sides when needed (so the arches never stretch). Left to right: a village on the
+ * hill, the nine-arch bridge strung with lights over a valley, and a hill with the railway tunnel.
+ * The blue hill-country train comes out of the tunnel and crosses the bridge; the tuk-tuk drives
+ * along the road in the valley; Santa's sleigh crosses the moon now and then.
+ */
 const VW = 1440;
-const VH = 140;
-const backY = (x: number) => 70 + 16 * Math.sin((x / VW) * Math.PI * 3 + 0.6) + 7 * Math.sin((x / VW) * Math.PI * 7 + 1.9);
-const frontY = (x: number) => 108 + 1.6 * Math.sin((x / VW) * Math.PI * 11);
+const VH = 220;
+const DECK = 112; // track level
+const BR_X1 = 520;
+const BR_X2 = 930;
+const ARCHES = 9;
 
-function hillPath(fn: (x: number) => number) {
-  let d = `M0 ${VH} L0 ${fn(0).toFixed(1)}`;
-  for (let x = 20; x <= VW; x += 20) d += ` L${x} ${fn(x).toFixed(1)}`;
-  return `${d} L${VW} ${VH} Z`;
-}
-function crestPath(fn: (x: number) => number) {
-  let d = `M0 ${fn(0).toFixed(1)}`;
-  for (let x = 20; x <= VW; x += 20) d += ` L${x} ${fn(x).toFixed(1)}`;
-  return d;
-}
+const TREES: { x: number; y: number; h: number; lit?: boolean }[] = [
+  { x: 40, y: 113, h: 44 },
+  { x: 92, y: 113, h: 30, lit: true },
+  { x: 430, y: 113, h: 48, lit: true },
+  { x: 476, y: 113, h: 32 },
+  { x: 985, y: 113, h: 40 },
+  { x: 1030, y: 113, h: 28, lit: true },
+  { x: 1268, y: 77, h: 34, lit: true },
+  { x: 1322, y: 75, h: 26 },
+  { x: 1392, y: 82, h: 36 },
+];
 
-// Trees on the back hill: left in %, height in px, lit or not.
-const TREES = [
-  { left: 4, h: 46, lit: false },
-  { left: 7.5, h: 34, lit: true },
-  { left: 21, h: 52, lit: true },
-  { left: 24, h: 36, lit: false },
-  { left: 41, h: 40, lit: false, hide: true },
-  { left: 58, h: 48, lit: true, hide: true },
-  { left: 61.5, h: 32, lit: false, hide: true },
-  { left: 77, h: 44, lit: false },
-  { left: 88, h: 56, lit: true },
-  { left: 92, h: 38, lit: false },
+// little houses behind the track on the left hill: x, width, height, roof colour
+const HOUSES: [number, number, number][] = [
+  [150, 30, 18],
+  [192, 24, 15],
+  [236, 34, 20],
+  [286, 26, 16],
+  [330, 30, 18],
 ];
 
 function WinterScene({ motion }: { motion: boolean }) {
+  const span = (BR_X2 - BR_X1) / ARCHES;
+  const pier = 9;
+  const r = (span - pier) / 2;
+  const spring = DECK + 32; // where the arches start to curve
+  let openings = "";
+  for (let i = 0; i < ARCHES; i++) {
+    const x0 = BR_X1 + i * span + pier / 2;
+    openings += ` M${x0.toFixed(1)} 206 V${spring} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${(x0 + 2 * r).toFixed(1)} ${spring} V206 Z`;
+  }
+  const bridge = `M${BR_X1} ${DECK - 6} H${BR_X2} V206 H${BR_X1} Z${openings}`;
+  const bulbs = Array.from({ length: Math.floor((BR_X2 - BR_X1) / 13) }, (_, i) => BR_X1 + 6 + i * 13);
+  const bulbColors = ["#F2C14E", "#E8453C", "#BFE3F2", "#8FD14F", "#FFF1C7"];
+
   return (
-    <div aria-hidden="true" className="gw-winter pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(96px,10vw,140px)]">
-      <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-        <path d={hillPath(backY)} fill="rgba(232,244,238,.045)" />
-        <path d={crestPath(backY)} fill="none" stroke="rgba(255,255,255,.16)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-        <path d={hillPath(frontY)} fill="rgba(232,244,238,.07)" />
-        <path d={crestPath(frontY)} fill="none" stroke="rgba(255,255,255,.28)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
-      </svg>
-      {TREES.map((t, i) => (
-        <span
-          key={i}
-          className={`absolute ${t.hide ? "max-[699px]:hidden" : ""}`}
-          style={{ left: `${t.left}%`, bottom: `${((VH - backY((t.left / 100) * VW)) / VH) * 100 - 1.5}%`, marginLeft: -t.h * 0.32 }}
-        >
-          <Pine h={t.h} lit={t.lit} motion={motion} seed={i} />
-        </span>
-      ))}
-      <div
-        className={`absolute bottom-[calc(22%-2px)] left-0 ${motion ? "gw-tuktuk" : ""}`}
-        style={motion ? undefined : { left: "70%" }}
-      >
-        <div className={motion ? "gw-tuktuk-bob" : ""}>
-          <TukTuk />
-        </div>
+    <>
+      <Moon motion={motion} />
+      <div aria-hidden="true" className="gw-winter pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(150px,14vw,212px)]">
+        <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full">
+          <defs>
+            <linearGradient id="gw-ella-stone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#C9B79B" stopOpacity={0.3} />
+              <stop offset="1" stopColor="#8F806B" stopOpacity={0.14} />
+            </linearGradient>
+            <radialGradient id="gw-ella-window" cx="0.5" cy="0.5" r="0.7">
+              <stop offset="0" stopColor="#FFE7A3" />
+              <stop offset="1" stopColor="#F2A541" />
+            </radialGradient>
+            <linearGradient id="gw-ella-beam" x1="1" x2="0">
+              <stop offset="0" stopColor="#FFF1C7" stopOpacity={0.4} />
+              <stop offset="1" stopColor="#FFF1C7" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+
+          {/* far hills */}
+          <path d="M0 220 V88 C120 70 220 84 330 76 C450 66 560 92 700 84 C820 76 900 60 1030 70 C1150 80 1260 64 1440 74 V220 Z" fill="rgba(232,244,238,.035)" />
+          <path d="M0 88 C120 70 220 84 330 76 C450 66 560 92 700 84 C820 76 900 60 1030 70 C1150 80 1260 64 1440 74" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth={1.4} />
+
+          {/* village behind the track */}
+          {HOUSES.map(([x, wd, ht], i) => (
+            <g key={i} transform={`translate(${x} ${DECK - 2 - ht})`}>
+              <rect width={wd} height={ht} fill="#163A2E" />
+              <path d={`M-3 1 L${wd / 2} ${-ht * 0.62} L${wd + 3} 1 Z`} fill="#22493B" />
+              <path d={`M-3 1 L${wd / 2} ${-ht * 0.62} L${wd + 3} 1 L${wd / 2} ${-ht * 0.42} Z`} fill="#EAF4F0" opacity={0.8} />
+              <rect x={wd * 0.2} y={ht * 0.3} width={wd * 0.22} height={ht * 0.32} fill="url(#gw-ella-window)" className={motion && i % 2 ? "gw-window" : ""} style={{ animationDelay: `${-i * 1.7}s` }} />
+              <rect x={wd * 0.58} y={ht * 0.3} width={wd * 0.22} height={ht * 0.32} fill="url(#gw-ella-window)" opacity={i === 2 ? 0.25 : 1} />
+              {i === 2 && (
+                <>
+                  <rect x={wd * 0.7} y={-ht * 0.55} width={4} height={ht * 0.35} fill="#163A2E" />
+                  {motion &&
+                    [0, 1, 2].map((k) => (
+                      <circle key={k} cx={wd * 0.7 + 2} cy={-ht * 0.6} r={3} fill="rgba(234,244,240,.35)" className="gw-smoke" style={{ animationDelay: `${k * 1.2}s` }} />
+                    ))}
+                </>
+              )}
+            </g>
+          ))}
+
+          {/* left hill (embankment up to the bridge) */}
+          <path d={`M0 220 V${DECK + 1} H${BR_X1 + 4} C${BR_X1 + 20} ${DECK + 30} ${BR_X1 + 26} 180 ${BR_X1 + 60} 206 V220 Z`} fill="#133127" />
+          {/* right side of the valley */}
+          <path d={`M${BR_X2 - 60} 220 V206 C${BR_X2 - 26} 180 ${BR_X2 - 20} ${DECK + 30} ${BR_X2 - 4} ${DECK + 1} H1160 V220 Z`} fill="#133127" />
+
+          {/* the bridge */}
+          <path d={bridge} fill="url(#gw-ella-stone)" fillRule="evenodd" />
+          <path d={`M${BR_X1} ${DECK - 6} H${BR_X2}`} stroke="rgba(234,244,240,.75)" strokeWidth={2.4} />
+          {Array.from({ length: ARCHES - 1 }, (_, i) => (
+            <rect key={i} x={BR_X1 + (i + 1) * span - 2.5} y={spring + 6} width={5} height={206 - spring - 6} fill="rgba(0,0,0,.08)" />
+          ))}
+
+          {/* the train (drawn before the tunnel hill, which hides it until it comes out) */}
+          <g className={motion ? "gw-ella-train" : ""} style={motion ? undefined : { transform: "translateX(-470px)" }}>
+            <Train x={1168} y={DECK} />
+          </g>
+
+          {/* track */}
+          <path d={`M0 ${DECK} H1160`} stroke="#5C6B64" strokeWidth={1.6} />
+          <path d={`M0 ${DECK + 2.5} H1160`} stroke="#3B4A43" strokeWidth={3} strokeDasharray="2 5" />
+
+          {/* fairy lights along the bridge */}
+          {bulbs.map((x, i) => (
+            <circle key={i} cx={x} cy={DECK + 4 + Math.sin(((x - BR_X1) / span) * Math.PI) * 5} r={1.7} fill={bulbColors[i % bulbColors.length]} className={motion ? "gw-twinkle-dot" : ""} style={{ animationDelay: `${-((i * 7) % 11) / 4}s`, filter: `drop-shadow(0 0 3px ${bulbColors[i % bulbColors.length]})` }} />
+          ))}
+
+          {/* tunnel hill */}
+          <path d={`M1150 220 V${DECK} C1165 96 1190 80 1240 76 C1300 72 1380 80 1440 86 V220 Z`} fill="#16382C" />
+          <path d={`M1150 ${DECK} C1165 96 1190 80 1240 76 C1300 72 1380 80 1440 86`} fill="none" stroke="rgba(234,244,240,.4)" strokeWidth={2} />
+          <path d={`M1153 ${DECK} V96 A14 14 0 0 1 1181 96 V${DECK} Z`} fill="#07110D" stroke="#5E5547" strokeWidth={2.5} />
+
+          {/* trees */}
+          {TREES.map((t, i) => (
+            <g key={i} transform={`translate(${t.x - t.h * 0.32} ${t.y - t.h})`}>
+              <Pine h={t.h} lit={Boolean(t.lit)} motion={motion} seed={i} />
+            </g>
+          ))}
+
+          {/* valley road */}
+          <path d="M0 220 V206 H1440 V220 Z" fill="rgba(232,244,238,.08)" />
+          <path d="M0 206 H1440" stroke="rgba(255,255,255,.3)" strokeWidth={1.6} />
+          <g className={motion ? "gw-ella-tuk" : ""} style={motion ? undefined : { transform: "translateX(780px)" }}>
+            <g transform="translate(-90 165)">
+              <TukTuk />
+            </g>
+          </g>
+        </svg>
       </div>
+    </>
+  );
+}
+
+/** The blue hill-country train, heading left, with lit windows. Its wheels sit on (x, y). */
+function Train({ x, y }: { x: number; y: number }) {
+  const cars = 4;
+  const len = 64;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {/* headlight */}
+      <path d="M2 -11 L-90 -26 L-90 4 Z" fill="url(#gw-ella-beam)" />
+      {/* locomotive */}
+      <g>
+        <path d="M0 -4 V-17 C0 -20 3 -23 8 -23 H50 V-4 Z" fill="#2A5AA8" />
+        <rect x="0" y="-11" width="50" height="3" fill="#F2C14E" />
+        <rect x="5" y="-20" width="9" height="6" rx="1" fill="#BFE3F2" opacity={0.85} />
+        <path d="M8 -23 H50 V-25 H10 Z" fill="#EAF4F0" opacity={0.85} />
+        <circle cx="1.5" cy="-7" r="1.6" fill="#FFF1C7" />
+      </g>
+      {Array.from({ length: cars }, (_, i) => {
+        const cx = 52 + i * (len + 2);
+        return (
+          <g key={i} transform={`translate(${cx} 0)`}>
+            <rect x="0" y="-22" width={len} height="18" rx="2" fill={i % 2 ? "#2F63B4" : "#2A5AA8"} />
+            <rect x="0" y="-9" width={len} height="2" fill="#B23A3A" />
+            {Array.from({ length: 6 }, (_, k) => (
+              <rect key={k} x={4 + k * 10} y="-19" width="6" height="6" rx="0.8" fill="url(#gw-ella-window)" />
+            ))}
+            <path d={`M1 -22 Q${len / 2} -26 ${len - 1} -22 Z`} fill="#EAF4F0" opacity={0.8} />
+          </g>
+        );
+      })}
+      {/* wheels */}
+      {Array.from({ length: (cars + 1) * 2 }, (_, i) => {
+        const car = Math.floor(i / 2);
+        const base = car === 0 ? 8 : 52 + (car - 1) * (len + 2) + 8;
+        const off = i % 2 ? (car === 0 ? 30 : len - 16) : 0;
+        return <circle key={i} cx={base + off} cy="-2" r="2.6" fill="#0B1A15" />;
+      })}
+    </g>
+  );
+}
+
+/** A big soft moon high in the footer, crossed by Santa's sleigh every so often. */
+function Moon({ motion }: { motion: boolean }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute bottom-[clamp(230px,21vw,300px)] right-[7%] size-[clamp(56px,6vw,92px)] max-[699px]:hidden">
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_38%_35%,#FFFBEA_0%,#F4EBC8_55%,#D9CDA5_100%)] opacity-[.82] shadow-[0_0_50px_14px_rgba(255,241,199,.16)]" />
+      <div className="absolute left-[22%] top-[52%] size-[18%] rounded-full bg-[#CFC29A]/45" />
+      <div className="absolute left-[56%] top-[26%] size-[12%] rounded-full bg-[#CFC29A]/40" />
+      <div className="absolute left-[60%] top-[62%] size-[9%] rounded-full bg-[#CFC29A]/35" />
+      {motion && (
+        <div className="absolute left-1/2 top-1/2 h-0 w-[clamp(320px,30vw,460px)] -translate-x-1/2">
+          <div className="gw-moon-sleigh absolute left-0 top-0 text-[#0B1A15]">
+            <Sleigh className="block h-[22px] w-[48px]" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
