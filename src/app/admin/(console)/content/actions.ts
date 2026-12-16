@@ -33,11 +33,13 @@ const LABELS: Record<ContentKey, string> = {
   contactFaqs: "contact page questions",
   group: "Our Group page",
   festivals: "festival themes",
+  launch: "website launch",
 };
 
 function permissionFor(key: ContentKey): Permission {
   if (key === "notifications") return "settings.notifications";
   if (key === "system") return "system.manage";
+  if (key === "launch") return "launch.manage";
   if (key === "site" || key === "hours") return "settings.manage";
   return "content.manage";
 }

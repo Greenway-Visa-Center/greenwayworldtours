@@ -20,6 +20,8 @@ const faqFields: FieldDef[] = [
 export const CONTENT_FORMS: Record<ContentKey, { title: string; code: string; description: string; fields: FieldDef[] }> = {
   // Edited on its own page (Admin → Festivals, src/components/admin/FestivalManager.tsx), not with the form builder
   festivals: { title: "Festival themes", code: "FESTIVALS", description: "", fields: [] },
+  // Edited on its own page (Admin → Launch)
+  launch: { title: "Website launch", code: "LAUNCH", description: "", fields: [] },
   site: {
     code: "CONTACT",
     title: "Contact details",

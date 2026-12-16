@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { REGIONS, TOUR_CATEGORIES } from "@/content/types";
+import { LAUNCH_PHASES } from "@/lib/launch";
 import { FESTIVAL_IDS, FESTIVAL_MODES, FESTIVAL_SCOPES, FESTIVAL_STRENGTHS, FESTIVALS, daysBetween, formatYmd, isValidYmd } from "@/lib/festivals";
 
 /*
@@ -260,6 +261,15 @@ export const festivalsSchema = z
     }
   });
 
+/* ---------- Website launch (Admin → Launch) ---------- */
+
+export const launchSchema = z.object({
+  phase: z.enum(LAUNCH_PHASES),
+  launchedAt: z.iso.datetime().nullable(),
+  rehearsal: z.iso.datetime().nullable(),
+  openingDate: ymdDate,
+});
+
 /** Every key stored in the site_content table, with its schema. */
 export const CONTENT_SCHEMAS = {
   site: siteSchema,
@@ -276,6 +286,7 @@ export const CONTENT_SCHEMAS = {
   contactFaqs: contactFaqsSchema,
   group: groupSchema,
   festivals: festivalsSchema,
+  launch: launchSchema,
 } as const;
 
 export type ContentKey = keyof typeof CONTENT_SCHEMAS;

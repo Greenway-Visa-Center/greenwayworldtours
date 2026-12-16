@@ -8,7 +8,8 @@ import { useEffect, useRef } from "react";
  *    from the mouse. Sparse, like the snow at Christmas. Sits under menus and dialogs.
  *  - "pops": bursts from any `gw-confetti` window event ({ detail: { x, y } } in viewport px); the
  *    site fires one when a "Plan your trip" button is clicked. Sits above everything, including the
- *    page-transition screen that the click opens.
+ *    page-transition screen that the click opens. A burst fans upward unless the event aims it:
+ *    { angle (radians, 0 = right, -π/2 = up), spread (± radians), count, power (1 = normal) }.
  * Pauses when the tab is hidden; idles (no frames) when there is nothing to draw.
  */
 
@@ -82,14 +83,14 @@ export default function Confetti({ mode, density = 1 }: { mode: "ambient" | "pop
       pieces = [...keep, ...Array.from({ length: n }, () => make(false))];
     };
 
-    const pop = (x: number, y: number) => {
-      const n = w < 700 ? 60 : 90;
+    const pop = ({ x, y, angle = -Math.PI / 2, spread = 1.15, count, power = 1 }: Burst) => {
+      const n = Math.round((count ?? 90) * (w < 700 ? 0.65 : 1));
       for (let i = 0; i < n; i++) {
-        // mostly upward fan
-        const a = -Math.PI / 2 + rand(-1.15, 1.15);
-        const s = rand(6, 13);
+        const a = angle + rand(-spread, spread);
+        const s = rand(6, 13) * power * rand(0.75, 1.15);
         const p = make(false);
-        Object.assign(p, { x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(110, 170), pop: true, streamer: Math.random() < 0.12 });
+        // a cannon's mouth is a little wider than a point
+        Object.assign(p, { x: x + rand(-6, 6), y: y + rand(-10, 10), vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(110, 170) * (power > 1 ? 1.15 : 1), pop: true, streamer: Math.random() < 0.14 });
         pieces.push(p);
       }
       wake();
@@ -181,8 +182,8 @@ export default function Confetti({ mode, density = 1 }: { mode: "ambient" | "pop
       mouse.y = e.clientY;
     };
     const onPop = (e: Event) => {
-      const d = (e as CustomEvent<{ x: number; y: number }>).detail;
-      if (d) pop(d.x, d.y);
+      const d = (e as CustomEvent<Burst>).detail;
+      if (d) pop(d);
     };
 
     window.addEventListener("resize", resize);
@@ -202,6 +203,8 @@ export default function Confetti({ mode, density = 1 }: { mode: "ambient" | "pop
 
   return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none fixed inset-0 h-full w-full ${mode === "ambient" ? "z-[41]" : "z-[10004]"}`} />;
 }
+
+type Burst = { x: number; y: number; angle?: number; spread?: number; count?: number; power?: number };
 
 function shade(hex: string) {
   const n = parseInt(hex.slice(1), 16);

@@ -1,7 +1,8 @@
-import { getContent } from "@/lib/content";
+import { getContent, getSiteSettings } from "@/lib/content";
 import { withDefaults } from "@/lib/festivals";
 import { FestivalProvider } from "@/components/festive/FestivalProvider";
 import { FestiveLayer } from "@/components/festive/FestiveSlots";
+import { LaunchGate } from "@/components/launch/LaunchGate";
 
 /**
  * The trip planner has its own header (outside the (site) layout), but the
@@ -9,10 +10,10 @@ import { FestiveLayer } from "@/components/festive/FestiveSlots";
  * midnight on 31 December still gets the New Year finale.
  */
 export default async function PlanLayout({ children }: LayoutProps<"/plan-your-trip">) {
-  const festivals = await getContent("festivals");
+  const [site, festivals] = await Promise.all([getSiteSettings(), getContent("festivals")]);
   return (
     <FestivalProvider config={withDefaults(festivals)}>
-      {children}
+      <LaunchGate site={site}>{children}</LaunchGate>
       <FestiveLayer />
     </FestivalProvider>
   );

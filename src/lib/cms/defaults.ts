@@ -2,6 +2,7 @@ import { seedContactFaqs, seedDestinations, seedExperiences, seedGallery, seedHo
 import { seedGroup } from "@/content/seed/group";
 import { OUTBOUND } from "@/lib/outbound";
 import { defaultFestivals } from "@/lib/festivals";
+import { defaultLaunch } from "@/lib/launch";
 import type { ContentKey, ContentValue } from "./schemas";
 
 /**
@@ -23,4 +24,5 @@ export const CONTENT_DEFAULTS: { [K in ContentKey]: ContentValue<K> } = {
   contactFaqs: seedContactFaqs,
   group: seedGroup,
   festivals: defaultFestivals(),
+  launch: defaultLaunch(),
 };

@@ -56,7 +56,7 @@ type P = {
 
 type Rocket = { x: number; y: number; vx: number; vy: number; ty: number; shell: Shell; c: string; shape?: ShapeName };
 
-export default function Fireworks({ mode, duration = 9000, year, onDone }: { mode: Mode; duration?: number; year?: number; onDone?: () => void }) {
+export default function Fireworks({ mode, duration = 9000, year, label, onDone }: { mode: Mode; duration?: number; year?: number; /** Text the opening shaped burst draws instead of the year (e.g. "OPEN"). */ label?: string; onDone?: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const done = useRef(onDone);
   useEffect(() => {
@@ -76,7 +76,7 @@ export default function Fireworks({ mode, duration = 9000, year, onDone }: { mod
     const rockets: Rocket[] = [];
     const glow = new Map<string, HTMLCanvasElement>();
     const shapes = new Map<ShapeName, [number, number][]>();
-    const yearText = String(year ?? new Date().getFullYear() + 1);
+    const yearText = label ?? String(year ?? new Date().getFullYear() + 1);
     const small = () => w < 700;
     const cap = () => (finale ? 2600 : small() ? 900 : 1500);
 
@@ -442,7 +442,7 @@ export default function Fireworks({ mode, duration = 9000, year, onDone }: { mod
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", run);
     };
-  }, [mode, duration, year]);
+  }, [mode, duration, year, label]);
 
   return (
     <canvas

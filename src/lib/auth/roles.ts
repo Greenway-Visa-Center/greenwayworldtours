@@ -42,6 +42,8 @@ const PERMISSIONS = {
   /** Sign-ins, failed sign-ins and other security events in the activity log */
   "activity.security": ["super_admin"],
   "system.manage": ["super_admin"],
+  /** The holding page and the Launch button (Admin → Launch) */
+  "launch.manage": MANAGERS,
 } satisfies Record<string, Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;
