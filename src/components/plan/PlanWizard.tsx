@@ -572,7 +572,7 @@ export function PlanWizard({
                 </Field>
                 <Field label={t.phone} error={errors.phone} as="div">
                   <div className="flex gap-2.5">
-                    <select aria-label="Country code" value={form.cc} onChange={(e) => set("cc", e.target.value as Form["cc"])} className={`${controlCls(false)} font-mono text-[15px]`}>
+                    <select aria-label="Country code" value={form.cc} onChange={(e) => set("cc", e.target.value as Form["cc"])} className={`${controlCls(false).replace("w-full ", "")} w-[104px] shrink-0 font-mono text-[15px]`}>
                       {DIAL_CODES.map((c) => (
                         <option key={c} value={c}>
                           {DIAL_LABEL[c]}
