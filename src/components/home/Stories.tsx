@@ -33,8 +33,13 @@ export function Stories({ stories }: { stories: Testimonial[] }) {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-[22px]">
             <Eyebrow no="07">Travel stories</Eyebrow>
-            <h2 id="stories-title" data-reveal className="m-0 font-serif text-[clamp(40px,5vw,80px)] font-normal leading-none tracking-[-.02em]">
-              Postcards from <em className="italic text-teal">our travellers.</em>
+            <h2
+              id="stories-title"
+              data-reveal
+              className="m-0 font-serif text-[clamp(40px,5vw,80px)] font-normal leading-none tracking-[-.02em]"
+            >
+              Postcards from{" "}
+              <em className="italic text-teal">our travellers.</em>
             </h2>
           </div>
           <div className="flex items-center gap-2.5">
@@ -94,14 +99,25 @@ export function Stories({ stories }: { stories: Testimonial[] }) {
                 }}
               >
                 <div className="relative min-h-[260px] flex-[1_1_220px] overflow-hidden rounded-[3px]">
-                  <Photo image={s.image} sizes="(max-width: 700px) 100vw, 320px" tagClassName="left-3 bottom-3" />
+                  <Photo
+                    image={s.image}
+                    sizes="(max-width: 700px) 100vw, 320px"
+                    tagClassName="left-3 bottom-3"
+                  />
                 </div>
                 <div className="relative flex min-w-0 flex-[1.4_1_300px] flex-col gap-4">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[10px] font-medium leading-normal tracking-[.2em] text-muted">POSTCARD · {s.tour}</span>
-                    <div aria-hidden="true" className="relative flex h-[78px] w-[66px] shrink-0 flex-col items-center justify-center gap-0.5 rounded border-2 border-dashed border-forest/35 text-teal">
+                    <span className="font-mono text-[10px] font-medium leading-normal tracking-[.2em] text-muted">
+                      POSTCARD · {s.tour}
+                    </span>
+                    <div
+                      aria-hidden="true"
+                      className="relative flex h-[78px] w-[66px] shrink-0 flex-col items-center justify-center gap-0.5 rounded border-2 border-dashed border-forest/35 text-teal"
+                    >
                       <Icon name="flight" className="text-2xl" />
-                      <span className="font-mono text-[10px] font-semibold leading-none">{s.countryCode}</span>
+                      <span className="font-mono text-[10px] font-semibold leading-none">
+                        {s.countryCode}
+                      </span>
                       <span className="absolute -left-[46px] top-7 grid h-[76px] w-[76px] -rotate-[14deg] place-items-center rounded-full border-[1.5px] border-rust/55 text-center font-mono text-[8.5px] font-semibold leading-[1.3] tracking-[.12em] text-rust/80">
                         CMB
                         <br />
@@ -109,15 +125,23 @@ export function Stories({ stories }: { stories: Testimonial[] }) {
                       </span>
                     </div>
                   </div>
-                  <span role="img" aria-label={`${s.rating} out of 5 stars`} className="text-base tracking-[3px] text-star">
+                  <span
+                    role="img"
+                    aria-label={`${s.rating} out of 5 stars`}
+                    className="text-base tracking-[3px] text-star"
+                  >
                     {"★".repeat(s.rating)}
                   </span>
                   <blockquote className="m-0 font-hand text-[clamp(24px,2.3vw,32px)] font-medium leading-[1.18] text-forest text-pretty">
                     “{s.quote}”
                   </blockquote>
                   <div className="mt-auto flex flex-col gap-2">
-                    <span className="border-b border-forest/18 pb-2 font-bold">{s.name}</span>
-                    <span className="border-b border-forest/18 pb-2 font-mono text-xs font-medium leading-none tracking-[.12em] text-muted">{s.country}</span>
+                    <span className="border-b border-forest/18 pb-2 font-bold">
+                      {s.name}
+                    </span>
+                    <span className="border-b border-forest/18 pb-2 font-mono text-xs font-medium leading-none tracking-[.12em] text-muted">
+                      {s.country}
+                    </span>
                   </div>
                 </div>
               </article>
@@ -133,15 +157,18 @@ export function Stories({ stories }: { stories: Testimonial[] }) {
               aria-label={`Story ${i + 1}`}
               aria-current={i === index}
               className="h-2 rounded-lg border-0 p-0 transition-all duration-400"
-              style={{ width: i === index ? 28 : 8, background: i === index ? "#17352D" : "rgba(23,53,45,.25)" }}
+              style={{
+                width: i === index ? 28 : 8,
+                background: i === index ? "#17352D" : "rgba(23,53,45,.25)",
+              }}
             />
           ))}
         </div>
-        {hasSample && (
+        {/* {hasSample && (
           <span className="text-center font-mono text-[11px] font-medium leading-none tracking-[.12em] text-muted">
             Sample stories — replace with verified reviews.
           </span>
-        )}
+        )} */}
       </div>
     </section>
   );

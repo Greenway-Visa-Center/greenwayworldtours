@@ -91,7 +91,7 @@ export function FeaturedTours({
             </h2>
             <p className="m-0 max-w-[52ch] leading-[1.6] text-muted">
               {mode === "visit"
-                ? "Private, chauffeur-guided journeys around the island — starting where you land, at Colombo airport."
+                ? "Private, chauffeur-guided journeys around the island. Starting where you land, at Colombo airport."
                 : "Flights, hotels, transfers and visas for Sri Lankans heading abroad — one team, one booking."}
             </p>
           </div>
