@@ -19,18 +19,30 @@ export function Philosophy() {
           <Words
             mode="scroll"
             emClassName="italic text-teal"
-            parts={[{ text: "Explore the world. Create memories that last " }, { text: "forever.", em: true }]}
+            parts={[
+              { text: "Explore the world. Create memories that last " },
+              { text: "forever.", em: true },
+            ]}
           />
         </h2>
         <div className="flex flex-wrap items-start justify-between gap-x-16 gap-y-6 border-t border-forest/14 pt-8">
-          <div data-reveal className="flex flex-col gap-2.5 font-mono text-xs font-medium leading-normal tracking-[.14em] text-muted">
+          <div
+            data-reveal
+            className="flex flex-col gap-2.5 font-mono text-xs font-medium leading-normal tracking-[.14em] text-muted"
+          >
             <span>ORIGIN · COLOMBO, SRI LANKA</span>
             <span className="text-forest">06°55′N · 79°51′E</span>
           </div>
-          <p data-reveal="120" className="m-0 flex-[0_1_560px] text-[clamp(17px,1.4vw,21px)] leading-[1.6] text-pretty">
-            <strong className="font-bold">Connecting People, Destinations and Opportunities.</strong> Built on the established Greenway name, we
-            are a seamless bridge between Sri Lanka and the world — island journeys for visitors, and flights, hotels and tailor-made trips for
-            Sri Lankans heading out.
+          <p
+            data-reveal="120"
+            className="m-0 flex-[0_1_560px] text-[clamp(17px,1.4vw,21px)] leading-[1.6] text-pretty"
+          >
+            <strong className="font-bold">
+              Connecting People, Destinations and Opportunities.
+            </strong>{" "}
+            Built on the established Greenway name, we are a seamless bridge
+            between Sri Lanka and the world. Island journeys for visitors, and
+            flights, hotels and tailor-made trips for Sri Lankans heading out.
           </p>
         </div>
       </div>

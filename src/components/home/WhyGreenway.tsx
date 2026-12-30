@@ -28,8 +28,8 @@ export function WhyGreenway() {
             data-reveal
             className="m-0 max-w-[380px] text-base leading-[1.6] text-muted"
           >
-            What every Greenway journey is built on — whether you&apos;re
-            landing in Colombo or leaving from it.
+            What every Greenway journey is built on whether you&apos;re landing
+            in Colombo or leaving from it.
           </p>
         </div>
 

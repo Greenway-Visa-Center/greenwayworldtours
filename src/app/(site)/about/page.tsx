@@ -174,7 +174,7 @@ export default async function AboutPage() {
                 data-reveal="200"
                 className="m-0 max-w-[540px] text-[clamp(16px,1.3vw,19px)] leading-[1.6] text-ivory/80"
               >
-                Greenway World Tours is part of Greenway Group — trusted by
+                Greenway World Tours is part of Greenway Group, trusted by
                 families around Sri Lanka since {GROUP_FOUNDED}. We bring that
                 same honesty and care to travel: journeys around Sri Lanka for
                 visitors, and trips abroad for Sri Lankans.
@@ -223,15 +223,14 @@ export default async function AboutPage() {
                   Greenway began in {GROUP_FOUNDED} in Kurunegala, helping Sri
                   Lankan workers find safe, well-paid jobs abroad. Over the
                   years the same people built new companies around what local
-                  families kept asking for — land to build a home, good schools,
+                  families kept asking for, land to build a home, good schools,
                   practical training and honest help with visas.
                 </p>
                 <p data-reveal="100" className="m-0">
                   Greenway World Tours is the group&apos;s travel company. It
-                  runs on its own, with its own team — but it shares the
-                  Greenway name and the way of working behind it: tell people
-                  the truth, keep things clear, and stay with them until the job
-                  is done.
+                  runs on its own, with its own team. But it shares the Greenway
+                  name and the way of working behind it: tell people the truth,
+                  keep things clear, and stay with them until the job is done.
                 </p>
                 <p data-reveal="200" className="m-0 text-muted">
                   For visitors, that means private, chauffeur-guided journeys
